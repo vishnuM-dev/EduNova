@@ -9,8 +9,8 @@ import ScrollReveal from '@/components/animations/ScrollReveal';
 const faqs = [
   {
     id: 1,
-    question: 'Which programs are available at InnoTots?',
-    answer: 'We offer four age-appropriate learning programs: Playgroup (typically 1.5–2.5 years), Nursery (typically 2.5–3.5 years), Lower Kindergarten / LKG (typically 3.5–4.5 years), and Upper Kindergarten / UKG (typically 4.5–5.5 years). Each program is carefully tailored to support every child\'s stage of early development.',
+    question: 'Which programs are available at EduNova?',
+    answer: 'We offer three dedicated learning programs: Preschool (typically 2.0–3.5 years), Lower Kindergarten / LKG (typically 3.5–4.5 years), and Upper Kindergarten / UKG (typically 4.5–5.5 years). Each program is carefully tailored to support every child\'s stage of early development, curiosity and primary school readiness.',
   },
   {
     id: 2,
@@ -20,12 +20,12 @@ const faqs = [
   {
     id: 3,
     question: 'Can parents visit the school campus?',
-    answer: 'Yes, we warmly welcome parents to visit our school, explore our bright classrooms, and experience the InnoTots environment firsthand. You can schedule a visit by calling our front desk or noting your preferred date in your enquiry.',
+    answer: 'Yes, we warmly welcome parents to visit our school, explore our bright classrooms, and experience the EduNova environment firsthand. You can schedule a visit by calling our front desk or noting your preferred date in your enquiry.',
   },
   {
     id: 4,
     question: 'How can parents contact the school?',
-    answer: 'You can contact InnoTots Preschool by phone, email, or in person during office hours (Monday through Saturday, 8:00 AM to 1:00 PM). Complete contact numbers, email address and Google Maps directions are available on this page.',
+    answer: 'You can contact EduNova Preschool by phone, email, or in person during office hours (Monday through Saturday, 8:00 AM to 1:00 PM). Complete contact numbers, email address and Google Maps directions are available on this page.',
   },
 ];
 
@@ -41,7 +41,7 @@ export default function FAQAccordion() {
             badgeColor="#FF3F68"
             badgeBg="#FFF0F3"
             title="Frequently Asked Questions"
-            subtitle="Clear answers to common questions prospective families ask about InnoTots Preschool."
+            subtitle="Clear answers to common questions prospective families ask about EduNova Preschool."
             center
           />
         </ScrollReveal>
@@ -52,11 +52,10 @@ export default function FAQAccordion() {
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl transition-all duration-200 border ${
-                  isOpen
-                    ? 'border-[#FF3F68]/30 bg-[#FFF0F3]/20 shadow-xs'
-                    : 'border-gray-200 bg-white hover:border-gray-300'
-                }`}
+                className={`rounded-2xl transition-all duration-200 border ${isOpen
+                  ? 'border-[#FF3F68]/30 bg-[#FFF0F3]/20 shadow-xs'
+                  : 'border-gray-200 bg-white hover:border-gray-300'
+                  }`}
               >
                 <button
                   className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer gap-4"
@@ -72,9 +71,8 @@ export default function FAQAccordion() {
                   <motion.div
                     animate={{ rotate: isOpen ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
-                    className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${
-                      isOpen ? 'bg-[#FF3F68] text-white' : 'bg-gray-100 text-gray-500'
-                    }`}
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors ${isOpen ? 'bg-[#FF3F68] text-white' : 'bg-gray-100 text-gray-500'
+                      }`}
                   >
                     <ChevronDown size={18} />
                   </motion.div>

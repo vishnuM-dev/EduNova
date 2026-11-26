@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://innotots.com/sitemap.xml
+Sitemap: https://edunova.com/sitemap.xml

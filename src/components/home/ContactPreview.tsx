@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle } from 'lucide-react';
 import { school } from '@/data/school';
 import ScrollReveal from '@/components/animations/ScrollReveal';
 import SectionHeading from '@/components/ui/SectionHeading';
@@ -13,20 +13,22 @@ const contactCards = [
     bg: '#FFF0F3',
   },
   {
+    icon: MessageCircle,
+    label: 'WhatsApp Chat',
+    value: school.whatsapp,
+    href: `https://wa.me/${school.whatsappClean}?text=${encodeURIComponent(
+      'Hello EduNova Preschool, I would like to enquire about admissions.'
+    )}`,
+    color: '#25D366',
+    bg: '#E8F8EE',
+  },
+  {
     icon: Phone,
     label: 'Call Us',
     value: school.phone,
     href: `tel:${school.phone}`,
     color: '#08BFC1',
     bg: '#F0FAFA',
-  },
-  {
-    icon: Mail,
-    label: 'Email Us',
-    value: school.email,
-    href: `mailto:${school.email}`,
-    color: '#A75CE2',
-    bg: '#F7F0FD',
   },
   {
     icon: Clock,

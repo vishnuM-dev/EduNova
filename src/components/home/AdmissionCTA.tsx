@@ -87,11 +87,11 @@ export default function AdmissionCTA() {
           <div className="mt-12 pt-8 border-t border-white/15 flex flex-wrap items-center justify-center gap-6 text-white/80 text-xs sm:text-sm" style={{ fontFamily: 'var(--font-nunito)' }}>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#08BFC1]" />
-              Ages 1.5 to 5.5 Years
+              Ages 2.0 to 5.5 Years
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#FFBA08]" />
-              Playgroup · Nursery · LKG · UKG
+              Preschool · LKG · UKG
             </span>
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#FF3F68]" />

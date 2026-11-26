@@ -2,7 +2,8 @@ import Image from 'next/image';
 import type { Program } from '@/types';
 import Link from 'next/link';
 import ScrollReveal from '@/components/animations/ScrollReveal';
-import { CheckCircle2, ArrowRight, Sparkles } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Sparkles, MessageCircle } from 'lucide-react';
+import { school } from '@/data/school';
 
 interface ProgramCardProps {
   program: Program;
@@ -10,14 +11,16 @@ interface ProgramCardProps {
 }
 
 const program3dImages: Record<string, string> = {
-  playgroup: '/images/programs/playgroup-3d.png',
-  nursery: '/images/programs/nursery-3d.png',
+  preschool: '/images/programs/playgroup-3d.png',
   lkg: '/images/programs/lkg-3d.png',
   ukg: '/images/programs/ukg-3d.png',
 };
 
 export default function ProgramCard({ program, reverse = false }: ProgramCardProps) {
   const imageSrc = program3dImages[program.id] || '/images/programs/playgroup-3d.png';
+  const whatsappUrl = `https://wa.me/${school.whatsappClean}?text=${encodeURIComponent(
+    `Hello EduNova Preschool, I would like to enquire about admission for the ${program.name} program (${program.ageRange}).`
+  )}`;
 
   return (
     <div id={program.id} className="scroll-mt-24 relative select-none">
@@ -41,7 +44,7 @@ export default function ProgramCard({ program, reverse = false }: ProgramCardPro
             <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-md border-4 border-white bg-gradient-to-b from-[#F0FAFA] to-white">
               <Image
                 src={imageSrc}
-                alt={`InnoTots ${program.name} 3D Cartoon Learning & Play`}
+                alt={`EduNova ${program.name} 3D Cartoon Learning & Play`}
                 width={600}
                 height={450}
                 className="w-full h-auto object-cover min-h-[220px] sm:min-h-[280px] lg:min-h-[330px] transition-transform duration-500 group-hover:scale-105"
@@ -101,20 +104,33 @@ export default function ProgramCard({ program, reverse = false }: ProgramCardPro
                   style={{ fontFamily: 'var(--font-nunito)' }}
                 >
                   <CheckCircle2 size={16} style={{ color: program.color }} className="flex-shrink-0" />
-                  <span className="leading-snug">{h}</span>
+                  <span>{h}</span>
                 </div>
               ))}
             </div>
 
-            {/* Enquire Now CTA Button - Full width on mobile, auto on sm+ */}
-            <Link
-              href="/admissions-contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 min-h-[44px] rounded-full text-white font-bold text-sm shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all duration-200"
-              style={{ backgroundColor: program.color, fontFamily: 'var(--font-nunito)' }}
-            >
-              <span>Enquire Now</span>
-              <ArrowRight size={16} />
-            </Link>
+            {/* Actions: Apply & WhatsApp */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+              <Link
+                href="/admissions-contact"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-white shadow-sm hover:shadow-md hover:scale-105 active:scale-95 transition-all text-center"
+                style={{ backgroundColor: program.color, fontFamily: 'var(--font-nunito)' }}
+              >
+                <span>Enquire for {program.name}</span>
+                <ArrowRight size={16} />
+              </Link>
+
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-sm font-bold text-white bg-[#25D366] hover:bg-[#20BD5A] shadow-xs hover:shadow-md hover:scale-105 active:scale-95 transition-all text-center"
+                style={{ fontFamily: 'var(--font-nunito)' }}
+              >
+                <MessageCircle size={16} fill="currentColor" />
+                <span>WhatsApp Enquiry</span>
+              </a>
+            </div>
           </div>
         </div>
       </ScrollReveal>

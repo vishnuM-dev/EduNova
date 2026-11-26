@@ -68,7 +68,7 @@ export default function WelcomeSection() {
                 <div className="relative rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-gradient-to-b from-[#F0FAFA] to-white transition-transform duration-300 group-hover:scale-[1.02]">
                   <Image
                     src="/images/preschool-playground-3d.png"
-                    alt="InnoTots Preschool 3D Cartoon Playground and Building with Slide, Swings, Giraffe and Bunny"
+                    alt="EduNova Preschool 3D Cartoon Playground and Building with Slide, Swings, Giraffe and Bunny"
                     width={800}
                     height={600}
                     className="w-full h-auto object-cover select-none pointer-events-none"
@@ -106,12 +106,12 @@ export default function WelcomeSection() {
                 badge="Who We Are"
                 badgeColor="#08BFC1"
                 badgeBg="#F0FAFA"
-                title="Welcome to InnoTots Preschool"
+                title="Welcome to EduNova Preschool"
                 subtitle="A warm, joyful sanctuary where early childhood is celebrated and every little mind is empowered to thrive."
               />
 
               <p className="text-base text-gray-700 leading-relaxed mb-5" style={{ fontFamily: 'var(--font-nunito)' }}>
-                At InnoTots Preschool, we believe that the early years are the most transformative chapter of a child&apos;s life. Our thoughtfully designed spaces encourage children to explore, imagine and grow at their own pace while feeling completely safe, loved and supported.
+                At EduNova Preschool, we believe that the early years are the most transformative chapter of a child&apos;s life. Our thoughtfully designed spaces encourage children to explore, imagine and grow at their own pace while feeling completely safe, loved and supported.
               </p>
 
               <p className="text-base text-gray-700 leading-relaxed mb-8" style={{ fontFamily: 'var(--font-nunito)' }}>

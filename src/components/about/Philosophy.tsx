@@ -26,7 +26,7 @@ export default function Philosophy() {
               />
 
               <p className="text-base leading-relaxed text-gray-700 mb-6" style={{ fontFamily: 'var(--font-nunito)' }}>
-                At InnoTots, we follow a holistic, child-centered approach rooted in the timeless truth that young children learn best through active hands-on exploration and joyful connection.
+                At EduNova, we follow a holistic, child-centered approach rooted in the timeless truth that young children learn best through active hands-on exploration and joyful connection.
               </p>
 
               <p className="text-base leading-relaxed text-gray-700" style={{ fontFamily: 'var(--font-nunito)' }}>

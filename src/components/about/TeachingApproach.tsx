@@ -20,7 +20,7 @@ export default function TeachingApproach() {
             badgeColor="#FF3F68"
             badgeBg="#FFF0F3"
             title="Our Teaching Approach"
-            subtitle="A thoughtful, five-step cyclical framework that guides every learning journey at InnoTots."
+            subtitle="A thoughtful, five-step cyclical framework that guides every learning journey at EduNova."
             center
           />
         </ScrollReveal>

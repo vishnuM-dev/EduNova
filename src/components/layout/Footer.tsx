@@ -24,16 +24,16 @@ export default function Footer() {
           <div className="lg:col-span-4">
             <Link
               href="/"
-              aria-label="InnoTots Preschool Home"
+              aria-label="EduNova Preschool Home"
               className="inline-block mb-5 transition-transform hover:scale-[1.02]"
             >
               <div className="bg-white rounded-2xl p-3 shadow-xs border border-white/80 inline-flex items-center justify-center">
                 <Image
-                  src="/logo/innotots-logo.png"
-                  alt="InnoTots Preschool"
-                  width={140}
-                  height={162}
-                  className="w-28 sm:w-32 h-auto object-contain"
+                  src="/logo/edunova-logo.png"
+                  alt="EduNova Preschool"
+                  width={200}
+                  height={133}
+                  className="w-32 sm:w-36 h-auto object-contain"
                 />
               </div>
             </Link>

@@ -3,6 +3,7 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import SparkleEffect from '@/components/animations/SparkleEffect';
+import FloatingContactActions from '@/components/animations/FloatingContactActions';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -11,14 +12,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'InnoTots Preschool | Little Minds, Big Dreams',
+  title: 'EduNova Preschool | Play • Learn • Grow',
   description: 'A joyful preschool where every little mind is nurtured with love, creativity and the magic of play-based learning.',
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
-    title: 'InnoTots Preschool | Little Minds, Big Dreams',
+    title: 'EduNova Preschool | Play • Learn • Grow',
     description: 'A joyful preschool where every little mind is nurtured with love, creativity and the magic of play-based learning.',
     type: 'website',
     locale: 'en_IN',
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FloatingContactActions />
       </body>
     </html>
   );

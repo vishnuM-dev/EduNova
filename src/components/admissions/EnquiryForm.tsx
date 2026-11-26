@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { school } from '@/data/school';
-import { Send, CheckCircle2, Mail } from 'lucide-react';
+import { Send, MessageCircle, Phone, Sparkles, Shield, Info, RotateCcw, CheckCircle2 } from 'lucide-react';
 
 interface FormData {
   parentName: string;
@@ -36,24 +36,31 @@ const initialData: FormData = {
 export default function EnquiryForm() {
   const [formData, setFormData] = useState<FormData>(initialData);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [transferNotice, setTransferNotice] = useState<{
+    method: 'whatsapp' | 'email';
+    timestamp: Date;
+  } | null>(null);
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
     if (!formData.parentName.trim()) newErrors.parentName = 'Parent name is required.';
     if (!formData.childName.trim()) newErrors.childName = 'Child name is required.';
     if (!formData.childAge.trim()) newErrors.childAge = 'Child age or date of birth is required.';
-    if (!formData.program) newErrors.program = 'Please select a program.';
+    if (!formData.program) newErrors.program = 'Please select a program (Preschool, LKG, or UKG).';
+
+    const cleanPhone = formData.phone.replace(/[\s-]/g, '');
     if (!formData.phone.trim()) {
-      newErrors.phone = 'Phone number is required.';
-    } else if (!/^[6-9]\d{9}$/.test(formData.phone.replace(/[\s-]/g, ''))) {
-      newErrors.phone = 'Please enter a valid 10-digit mobile number.';
+      newErrors.phone = 'Mobile phone number is required.';
+    } else if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
+      newErrors.phone = 'Please enter a valid 10-digit mobile number (e.g. 9876543210).';
     }
+
     if (!formData.email.trim()) {
       newErrors.email = 'Email address is required.';
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       newErrors.email = 'Please enter a valid email address.';
     }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -66,67 +73,112 @@ export default function EnquiryForm() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const formatMessageBody = () => {
+    return (
+      `Admission Enquiry for EduNova Preschool\n\n` +
+      `• Parent / Guardian: ${formData.parentName.trim()}\n` +
+      `• Child Name: ${formData.childName.trim()}\n` +
+      `• Child Age / DOB: ${formData.childAge.trim()}\n` +
+      `• Program of Interest: ${formData.program}\n` +
+      `• Mobile Number: ${formData.phone.trim()}\n` +
+      `• Email Address: ${formData.email.trim()}\n\n` +
+      `• Parent Note / Questions:\n${formData.message.trim() || 'No additional note provided.'}`
+    );
+  };
+
+  const handleWhatsAppSubmit = (e: React.MouseEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
-    const body = `Admission Enquiry for InnoTots Preschool\n\nParent Name: ${formData.parentName}\nChild Name: ${formData.childName}\nChild Age: ${formData.childAge}\nProgram of Interest: ${formData.program}\nPhone: ${formData.phone}\nEmail: ${formData.email}\n\nMessage:\n${formData.message || 'No additional note provided.'}`;
-    const mailtoLink = `mailto:${school.email}?subject=Admission Enquiry – ${encodeURIComponent(formData.childName)}&body=${encodeURIComponent(body)}`;
-    
-    // Hand off to parent's email client
-    window.location.href = mailtoLink;
-    setSubmitted(true);
+    const message = formatMessageBody();
+    const whatsappUrl = `https://wa.me/${school.whatsappClean}?text=${encodeURIComponent(message)}`;
+
+    setTransferNotice({ method: 'whatsapp', timestamp: new Date() });
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
-  if (submitted) {
-    return (
-      <div className="bg-white rounded-3xl p-8 sm:p-12 text-center shadow-xs border border-gray-100 flex flex-col items-center justify-center">
-        <div className="w-16 h-16 rounded-2xl bg-[#FFF0F3] text-[#FF3F68] flex items-center justify-center mb-5 shadow-xs">
-          <CheckCircle2 size={36} />
-        </div>
-        <h3 className="text-2xl sm:text-3xl font-semibold mb-3 text-[#07194F]" style={{ fontFamily: 'var(--font-fredoka)' }}>
-          Enquiry Formatted
-        </h3>
-        <p className="text-sm sm:text-base text-gray-600 max-w-md mx-auto leading-relaxed mb-6" style={{ fontFamily: 'var(--font-nunito)' }}>
-          Your enquiry details have been prepared and handed off to your device&apos;s email client addressed to <strong className="text-[#07194F]">{school.email}</strong>. Please click send in your email application to deliver your message.
-        </p>
-        <button
-          onClick={() => { setFormData(initialData); setSubmitted(false); }}
-          className="px-6 py-2.5 rounded-full text-xs font-bold text-[#FF3F68] bg-[#FFF0F3] hover:bg-[#FFE0E8] transition-colors cursor-pointer"
-          style={{ fontFamily: 'var(--font-nunito)' }}
-        >
-          Submit Another Enquiry
-        </button>
-      </div>
-    );
-  }
+  const handleEmailSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
 
-  const baseInput = "w-full px-4 py-3 rounded-2xl border bg-gray-50/50 text-base sm:text-sm text-[#07194F] placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#FF3F68]/15 transition-all";
-  const labelClass = "block text-xs font-bold uppercase tracking-wider text-[#07194F] mb-1.5";
+    const body = formatMessageBody();
+    const mailtoLink = `mailto:${school.email}?subject=Admission Enquiry – ${encodeURIComponent(
+      formData.childName.trim()
+    )} (${encodeURIComponent(formData.program)})&body=${encodeURIComponent(body)}`;
+
+    setTransferNotice({ method: 'email', timestamp: new Date() });
+    window.location.href = mailtoLink;
+  };
+
+  const handleReset = () => {
+    setFormData(initialData);
+    setErrors({});
+    setTransferNotice(null);
+  };
+
+  const baseInput =
+    'w-full px-4 py-3 rounded-2xl border bg-gray-50/50 text-base sm:text-sm text-[#07194F] placeholder-gray-400 focus:bg-white focus:outline-none focus:ring-3 focus:ring-[#FF3F68]/15 transition-all';
+  const labelClass = 'block text-xs font-bold uppercase tracking-wider text-[#07194F] mb-1.5';
 
   return (
     <form
-      onSubmit={handleSubmit}
+      onSubmit={handleEmailSubmit}
       noValidate
-      className="bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xs border border-gray-100"
+      className="bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xs border border-gray-100 relative select-none"
     >
-      <div className="mb-8">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#FF3F68] bg-[#FFF0F3] px-3 py-1 rounded-full inline-block mb-2" style={{ fontFamily: 'var(--font-nunito)' }}>
-          Online Admissions
+      {/* Header */}
+      <div className="mb-6 sm:mb-8">
+        <span
+          className="text-xs font-bold uppercase tracking-wider text-[#FF3F68] bg-[#FFF0F3] px-3 py-1 rounded-full inline-block mb-2"
+          style={{ fontFamily: 'var(--font-nunito)' }}
+        >
+          Direct Admissions 2026–27
         </span>
         <h2 className="text-2xl sm:text-3xl font-semibold text-[#07194F]" style={{ fontFamily: 'var(--font-fredoka)' }}>
-          Parent Enquiry Form
+          Admission Enquiry Form
         </h2>
         <p className="text-xs sm:text-sm text-gray-500 mt-1" style={{ fontFamily: 'var(--font-nunito)' }}>
-          Fill in the details below. Submitted enquiries open directly in your mail application to send to our admissions desk.
+          Complete the details below to reach our admissions team directly via WhatsApp or Email.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      {/* Honest Transfer Status Banner (Shows when WhatsApp or Email client has been triggered) */}
+      {transferNotice && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="mb-6 p-4 rounded-2xl bg-[#E8F8EE] border border-[#25D366]/30 flex items-start gap-3 text-xs sm:text-sm text-[#1E9E4B]"
+          style={{ fontFamily: 'var(--font-nunito)' }}
+        >
+          <CheckCircle2 size={18} className="text-[#25D366] flex-shrink-0 mt-0.5" />
+          <div className="flex-1">
+            <p className="font-bold text-[#07194F] mb-0.5">
+              {transferNotice.method === 'whatsapp'
+                ? 'Enquiry formatted and opened in WhatsApp'
+                : 'Enquiry prepared in your device email application'}
+            </p>
+            <p className="text-gray-600 leading-relaxed text-xs">
+              {transferNotice.method === 'whatsapp'
+                ? 'Please tap "Send" inside WhatsApp to deliver your pre-filled enquiry directly to our admissions team.'
+                : `Please review and click "Send" in your email client addressed to ${school.email}.`}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setTransferNotice(null)}
+            className="text-xs font-bold text-gray-400 hover:text-gray-700 underline cursor-pointer"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Form Fields Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
         {/* Parent Name */}
         <div>
           <label htmlFor="parentName" className={labelClass} style={{ fontFamily: 'var(--font-nunito)' }}>
-            Parent Name <span className="text-[#FF3F68]">*</span>
+            Parent / Guardian Name <span className="text-[#FF3F68]">*</span>
           </label>
           <input
             id="parentName"
@@ -135,11 +187,15 @@ export default function EnquiryForm() {
             value={formData.parentName}
             onChange={handleChange}
             className={`${baseInput} ${errors.parentName ? 'border-[#FF3F68] bg-[#FFF0F3]/30' : 'border-gray-200'}`}
-            placeholder="Your full name"
+            placeholder="e.g. Meera Raman"
             aria-describedby={errors.parentName ? 'parentName-error' : undefined}
             style={{ fontFamily: 'var(--font-nunito)' }}
           />
-          {errors.parentName && <p id="parentName-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">{errors.parentName}</p>}
+          {errors.parentName && (
+            <p id="parentName-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">
+              {errors.parentName}
+            </p>
+          )}
         </div>
 
         {/* Child Name */}
@@ -158,13 +214,17 @@ export default function EnquiryForm() {
             aria-describedby={errors.childName ? 'childName-error' : undefined}
             style={{ fontFamily: 'var(--font-nunito)' }}
           />
-          {errors.childName && <p id="childName-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">{errors.childName}</p>}
+          {errors.childName && (
+            <p id="childName-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">
+              {errors.childName}
+            </p>
+          )}
         </div>
 
         {/* Child Age */}
         <div>
           <label htmlFor="childAge" className={labelClass} style={{ fontFamily: 'var(--font-nunito)' }}>
-            Child Age <span className="text-[#FF3F68]">*</span>
+            Child Age or DOB <span className="text-[#FF3F68]">*</span>
           </label>
           <input
             id="childAge"
@@ -173,17 +233,21 @@ export default function EnquiryForm() {
             value={formData.childAge}
             onChange={handleChange}
             className={`${baseInput} ${errors.childAge ? 'border-[#FF3F68] bg-[#FFF0F3]/30' : 'border-gray-200'}`}
-            placeholder="e.g. 2.5 years or DD/MM/YYYY"
+            placeholder="e.g. 3 years or DD/MM/YYYY"
             aria-describedby={errors.childAge ? 'childAge-error' : undefined}
             style={{ fontFamily: 'var(--font-nunito)' }}
           />
-          {errors.childAge && <p id="childAge-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">{errors.childAge}</p>}
+          {errors.childAge && (
+            <p id="childAge-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">
+              {errors.childAge}
+            </p>
+          )}
         </div>
 
         {/* Interested Program */}
         <div>
           <label htmlFor="program" className={labelClass} style={{ fontFamily: 'var(--font-nunito)' }}>
-            Interested Program <span className="text-[#FF3F68]">*</span>
+            Program of Interest <span className="text-[#FF3F68]">*</span>
           </label>
           <select
             id="program"
@@ -194,19 +258,22 @@ export default function EnquiryForm() {
             aria-describedby={errors.program ? 'program-error' : undefined}
             style={{ fontFamily: 'var(--font-nunito)' }}
           >
-            <option value="">Select a program...</option>
-            <option value="Playgroup">Playgroup (Age ~1.5 – 2.5)</option>
-            <option value="Nursery">Nursery (Age ~2.5 – 3.5)</option>
-            <option value="LKG">LKG (Age ~3.5 – 4.5)</option>
-            <option value="UKG">UKG (Age ~4.5 – 5.5)</option>
+            <option value="">Select Preschool, LKG or UKG...</option>
+            <option value="Preschool (Ages 2.0 – 3.5)">Preschool (Ages 2.0 – 3.5)</option>
+            <option value="LKG (Ages 3.5 – 4.5)">LKG (Ages 3.5 – 4.5)</option>
+            <option value="UKG (Ages 4.5 – 5.5)">UKG (Ages 4.5 – 5.5)</option>
           </select>
-          {errors.program && <p id="program-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">{errors.program}</p>}
+          {errors.program && (
+            <p id="program-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">
+              {errors.program}
+            </p>
+          )}
         </div>
 
-        {/* Phone Number */}
+        {/* Mobile Phone */}
         <div>
           <label htmlFor="phone" className={labelClass} style={{ fontFamily: 'var(--font-nunito)' }}>
-            Phone Number <span className="text-[#FF3F68]">*</span>
+            Mobile Phone Number <span className="text-[#FF3F68]">*</span>
           </label>
           <input
             id="phone"
@@ -215,11 +282,15 @@ export default function EnquiryForm() {
             value={formData.phone}
             onChange={handleChange}
             className={`${baseInput} ${errors.phone ? 'border-[#FF3F68] bg-[#FFF0F3]/30' : 'border-gray-200'}`}
-            placeholder="10-digit mobile number"
+            placeholder="10-digit mobile (e.g. 9876543210)"
             aria-describedby={errors.phone ? 'phone-error' : undefined}
             style={{ fontFamily: 'var(--font-nunito)' }}
           />
-          {errors.phone && <p id="phone-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">{errors.phone}</p>}
+          {errors.phone && (
+            <p id="phone-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">
+              {errors.phone}
+            </p>
+          )}
         </div>
 
         {/* Email Address */}
@@ -238,14 +309,18 @@ export default function EnquiryForm() {
             aria-describedby={errors.email ? 'email-error' : undefined}
             style={{ fontFamily: 'var(--font-nunito)' }}
           />
-          {errors.email && <p id="email-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">{errors.email}</p>}
+          {errors.email && (
+            <p id="email-error" className="text-xs text-[#FF3F68] mt-1 font-semibold" role="alert">
+              {errors.email}
+            </p>
+          )}
         </div>
       </div>
 
-      {/* Message */}
-      <div className="mt-5">
+      {/* Message / Preferred Visit Timing */}
+      <div className="mt-4 sm:mt-5">
         <label htmlFor="message" className={labelClass} style={{ fontFamily: 'var(--font-nunito)' }}>
-          Message / Specific Questions (Optional)
+          Preferred Campus Visit Timing or Questions (Optional)
         </label>
         <textarea
           id="message"
@@ -254,20 +329,75 @@ export default function EnquiryForm() {
           onChange={handleChange}
           rows={3}
           className={`${baseInput} border-gray-200 resize-none`}
-          placeholder="Any specific questions, preferred campus visit timing, etc."
+          placeholder="e.g. Morning 10 AM on Saturday for a campus visit..."
           style={{ fontFamily: 'var(--font-nunito)' }}
         />
       </div>
 
-      {/* Submit Button */}
-      <button
-        type="submit"
-        className="mt-6 w-full py-4 rounded-full text-white font-bold text-base shadow-sm hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
-        style={{ backgroundColor: '#FF3F68', fontFamily: 'var(--font-nunito)' }}
+      {/* Transparency & Privacy Notice before dispatch */}
+      <div
+        className="mt-5 p-3 sm:p-3.5 rounded-2xl bg-gray-50 border border-gray-200/80 flex items-start gap-2.5 text-xs text-gray-600"
+        style={{ fontFamily: 'var(--font-nunito)' }}
       >
-        <Send size={18} />
-        <span>Submit Enquiry via Email</span>
-      </button>
+        <Shield size={16} className="text-[#08BFC1] flex-shrink-0 mt-0.5" />
+        <p className="leading-relaxed">
+          <strong className="text-[#07194F]">Privacy Guarantee:</strong> This form processes your information directly on your device. Choosing WhatsApp opens your message directly in WhatsApp; choosing Email opens your mail app. Zero data is stored on remote servers.
+        </p>
+      </div>
+
+      {/* Action Buttons: WhatsApp & Email */}
+      <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
+        {/* WhatsApp Direct Submit */}
+        <button
+          type="button"
+          onClick={handleWhatsAppSubmit}
+          className="w-full sm:flex-1 min-h-[48px] py-3.5 px-6 rounded-full text-white font-bold text-sm sm:text-base bg-[#25D366] hover:bg-[#20BD5A] shadow-xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2.5 cursor-pointer"
+          style={{ fontFamily: 'var(--font-nunito)' }}
+        >
+          <MessageCircle size={20} fill="currentColor" />
+          <span>Send via WhatsApp</span>
+        </button>
+
+        {/* Email Direct Submit */}
+        <button
+          type="submit"
+          className="w-full sm:flex-1 min-h-[48px] py-3.5 px-6 rounded-full text-white font-bold text-sm sm:text-base shadow-xs hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+          style={{ backgroundColor: '#FF3F68', fontFamily: 'var(--font-nunito)' }}
+        >
+          <Send size={18} />
+          <span>Submit via Email</span>
+        </button>
+
+        {/* Clear Form */}
+        <button
+          type="button"
+          onClick={handleReset}
+          className="w-full sm:w-auto min-h-[48px] px-4 py-3 rounded-full text-xs font-bold text-gray-500 hover:text-[#07194F] hover:bg-gray-100 transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+          style={{ fontFamily: 'var(--font-nunito)' }}
+          aria-label="Reset form"
+        >
+          <RotateCcw size={14} />
+          <span>Reset</span>
+        </button>
+      </div>
+
+      {/* Direct Call Line */}
+      <div
+        className="mt-5 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500"
+        style={{ fontFamily: 'var(--font-nunito)' }}
+      >
+        <span className="flex items-center gap-1.5">
+          <Sparkles size={12} className="text-[#FFBA08]" />
+          <span>Need immediate assistance?</span>
+        </span>
+        <a
+          href={`tel:${school.phone}`}
+          className="font-bold text-[#07194F] hover:text-[#FF3F68] transition-colors flex items-center gap-1"
+        >
+          <Phone size={13} className="text-[#08BFC1]" />
+          <span>Call: {school.phone}</span>
+        </a>
+      </div>
     </form>
   );
 }

@@ -17,7 +17,7 @@ export default function VisionMission() {
             badgeColor="#08BFC1"
             badgeBg="#F0FAFA"
             title="Our Vision & Mission"
-            subtitle="Guiding every interaction, lesson and moment of care at InnoTots Preschool."
+            subtitle="Guiding every interaction, lesson and moment of care at EduNova Preschool."
             center
           />
         </ScrollReveal>

@@ -67,7 +67,7 @@ export default function AboutIntro() {
                   {/* 3D Children Reading in Cozy Corner Illustration */}
                   <Image
                     src="/images/about-community-3d.png"
-                    alt="InnoTots Nurturing Community - Teacher and Happy Preschool Children Reading Together"
+                    alt="EduNova Nurturing Community - Teacher and Happy Preschool Children Reading Together"
                     width={800}
                     height={600}
                     className="w-full h-auto object-cover select-none pointer-events-none"
@@ -85,7 +85,7 @@ export default function AboutIntro() {
                   >
                     <School size={16} className="text-[#08BFC1]" />
                     <span className="text-xs font-bold text-[#07194F]" style={{ fontFamily: 'var(--font-fredoka)' }}>
-                      InnoTots School
+                      EduNova School
                     </span>
                   </motion.div>
                 </motion.div>
@@ -119,12 +119,12 @@ export default function AboutIntro() {
                 badge="Who We Are"
                 badgeColor="#FF3F68"
                 badgeBg="#FFF0F3"
-                title="Introduction to InnoTots"
+                title="Introduction to EduNova"
                 subtitle="A joyful preschool where every little mind is nurtured with love, creativity and the magic of play."
               />
 
               <p className="text-base text-gray-700 leading-relaxed mb-5" style={{ fontFamily: 'var(--font-nunito)' }}>
-                InnoTots Preschool was established to provide young children with the happiest, safest and most enriching start in life. We believe deeply that the preschool years are not merely a preparation for primary school, but a precious phase of wonder, self-discovery and joyful innocence.
+                EduNova Preschool was established to provide young children with the happiest, safest and most enriching start in life. We believe deeply that the preschool years are not merely a preparation for primary school, but a precious phase of wonder, self-discovery and joyful innocence.
               </p>
 
               <p className="text-base text-gray-700 leading-relaxed mb-8" style={{ fontFamily: 'var(--font-nunito)' }}>

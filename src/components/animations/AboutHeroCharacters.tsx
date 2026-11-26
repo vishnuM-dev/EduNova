@@ -443,7 +443,7 @@ export function FourChildrenOverCloud({
     <div className={`relative inline-block select-none ${className}`}>
       {/* 4 Child Specific Speech Bubbles */}
       <SpeechBubble
-        text="Welcome to InnoTots!"
+        text="Welcome to EduNova!"
         subtext="Learning is an adventure!"
         emoji="👋"
         color="#FFBA08"

@@ -25,15 +25,15 @@ export default function TealMascot({
       animate={
         playfulJump
           ? {
-              y: [0, -5, 0, 0, -18, 2, 0],
-              scaleX: [1, 1, 1, 1.06, 0.92, 1.08, 1],
-              scaleY: [1, 1, 1, 0.94, 1.12, 0.92, 1],
-              rotate: [0, 2, -2, 0, 3, -1, 0],
-            }
+            y: [0, -5, 0, 0, -18, 2, 0],
+            scaleX: [1, 1, 1, 1.06, 0.92, 1.08, 1],
+            scaleY: [1, 1, 1, 0.94, 1.12, 0.92, 1],
+            rotate: [0, 2, -2, 0, 3, -1, 0],
+          }
           : {
-              y: [0, -7, 0],
-              rotate: [0, 2, -2, 0],
-            }
+            y: [0, -7, 0],
+            rotate: [0, 2, -2, 0],
+          }
       }
       transition={{
         y: {
@@ -68,17 +68,17 @@ export default function TealMascot({
       whileHover={
         interactive
           ? {
-              scale: 1.1,
-              y: -10,
-              rotate: [0, -4, 4, 0],
-              transition: { type: 'spring', stiffness: 350, damping: 15 },
-            }
+            scale: 1.1,
+            y: -10,
+            rotate: [0, -4, 4, 0],
+            transition: { type: 'spring', stiffness: 350, damping: 15 },
+          }
           : undefined
       }
       whileTap={interactive ? { scale: 0.94 } : undefined}
       className={`inline-block select-none ${interactive ? 'cursor-pointer' : 'pointer-events-none'} ${className}`}
       style={{ width: size, height, transformOrigin: 'bottom center' }}
-      aria-label="InnoTots Teal Mascot"
+      aria-label="EduNova Teal Mascot"
     >
       <svg
         viewBox="0 0 100 118"

@@ -5,8 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Home, Users, Puzzle, Image as ImageIcon, Rocket } from 'lucide-react';
+import { Menu, X, Home, Users, Puzzle, Image as ImageIcon, Rocket, MessageCircle, Phone } from 'lucide-react';
 import { navLinks } from '@/data/navigation';
+import { school } from '@/data/school';
 
 const navIcons: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   '/': Home,
@@ -41,14 +42,14 @@ export default function Navbar() {
           <Link
             href="/"
             className="flex-shrink-0 flex items-center py-1 transition-transform hover:scale-[1.02]"
-            aria-label="InnoTots Preschool Home"
+            aria-label="EduNova Preschool Home"
           >
             <div className="flex items-center justify-center">
               <Image
-                src="/logo/innotots-logo.png"
-                alt="InnoTots Preschool"
-                width={80}
-                height={92}
+                src="/logo/edunova-logo.png"
+                alt="EduNova Preschool"
+                width={180}
+                height={120}
                 className="h-12 sm:h-14 md:h-16 w-auto object-contain"
                 priority
               />
@@ -101,6 +102,18 @@ export default function Navbar() {
               <Rocket size={15} />
               <span>Admissions Open</span>
             </Link>
+
+            <a
+              href={`https://wa.me/${school.whatsappClean}?text=${encodeURIComponent(
+                'Hello EduNova Preschool, I would like to enquire about admission.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="ml-1 inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#E8F8EE] text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all shadow-2xs hover:scale-110 active:scale-95"
+            >
+              <MessageCircle size={18} fill="currentColor" />
+            </a>
           </div>
 
           {/* Mobile hamburger button */}
@@ -158,16 +171,38 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
-              <div className="pt-2">
+              <div className="pt-2 space-y-2">
                 <Link
                   href="/admissions-contact"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-xl text-sm font-bold text-white shadow-sm bg-[#FF2465]"
+                  className="flex items-center justify-center gap-2 w-full px-5 py-3 rounded-2xl text-sm font-bold text-white shadow-sm bg-[#FF2465]"
                   style={{ fontFamily: 'var(--font-nunito)' }}
                 >
                   <Rocket size={16} />
                   <span>Admissions Open — Apply Now</span>
                 </Link>
+
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <a
+                    href={`https://wa.me/${school.whatsappClean}?text=${encodeURIComponent(
+                      'Hello EduNova Preschool, I would like to enquire about admission.'
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#E8F8EE] text-[#1E9E4B] text-xs font-bold transition-colors"
+                  >
+                    <MessageCircle size={15} fill="currentColor" />
+                    <span>WhatsApp</span>
+                  </a>
+
+                  <a
+                    href={`tel:${school.phone}`}
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#F0FAFA] text-[#059A9C] text-xs font-bold transition-colors"
+                  >
+                    <Phone size={15} />
+                    <span>Call School</span>
+                  </a>
+                </div>
               </div>
             </div>
           </motion.div>

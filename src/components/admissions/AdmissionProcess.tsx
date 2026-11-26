@@ -34,7 +34,7 @@ const steps = [
     number: '04',
     title: 'Complete Formalities',
     icon: CheckCircle2,
-    description: 'Complete registration and receive your welcome kit. Your little one officially joins the loving InnoTots family!',
+    description: 'Complete registration and receive your welcome kit. Your little one officially joins the loving EduNova family!',
     color: '#A75CE2',
     bg: '#F7F0FD',
   },

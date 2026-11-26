@@ -30,3 +30,16 @@ export interface CoreValue {
   color: string;
   icon: string;
 }
+
+export interface Teacher {
+  id: string;
+  name: string;
+  role: string;
+  qualification: string;
+  experience: string;
+  bio: string;
+  avatarEmoji: string;
+  color: string;
+  bg: string;
+  favoriteQuote: string;
+}

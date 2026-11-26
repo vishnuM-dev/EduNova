@@ -158,7 +158,7 @@ export default function AdmissionsHero() {
           <div className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-gradient-to-b from-[#F0FAFA] to-white transition-transform duration-500 group-hover:scale-[1.02]">
             <Image
               src="/images/admissions-bus-3d.png"
-              alt="InnoTots Welcoming Preschool Bus with Cheerful Children and Animal Mascots"
+              alt="EduNova Welcoming Preschool Bus with Cheerful Children and Animal Mascots"
               width={700}
               height={420}
               className="w-full h-auto object-cover select-none pointer-events-none"

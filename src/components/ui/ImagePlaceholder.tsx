@@ -14,7 +14,7 @@ interface ImagePlaceholderProps {
 export default function ImagePlaceholder({
   width = '100%',
   height = 300,
-  label = 'InnoTots Preschool',
+  label = 'EduNova Preschool',
   category,
   color = '#DDF3F1',
   className = '',
@@ -52,7 +52,7 @@ export default function ImagePlaceholder({
         </p>
         <span className="text-[11px] text-gray-500 mt-1 flex items-center gap-1" style={{ fontFamily: 'var(--font-nunito)' }}>
           <Sparkles size={10} className="text-[#FFBA08]" />
-          <span>InnoTots Moments</span>
+          <span>EduNova Moments</span>
         </span>
       </div>
     </div>

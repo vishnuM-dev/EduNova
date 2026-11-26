@@ -10,11 +10,11 @@ import { MapPin, Navigation, Compass } from 'lucide-react';
 import { school } from '@/data/school';
 
 export const metadata: Metadata = {
-  title: 'Admissions & Contact | InnoTots Preschool',
-  description: 'Begin your child\'s happy learning journey at InnoTots Preschool. Enquire about admissions, visit the school and get in touch with our friendly team.',
+  title: 'Admissions & Contact | EduNova Preschool',
+  description: 'Begin your child\'s happy learning journey at EduNova Preschool. Enquire about admissions, visit the school and get in touch with our friendly team.',
   openGraph: {
-    title: 'Admissions & Contact | InnoTots Preschool',
-    description: 'Enquire about admissions to InnoTots Preschool. We\'d love to welcome your child.',
+    title: 'Admissions & Contact | EduNova Preschool',
+    description: 'Enquire about admissions to EduNova Preschool. We\'d love to welcome your child.',
   },
 };
 

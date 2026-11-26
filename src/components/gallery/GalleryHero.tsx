@@ -172,7 +172,7 @@ export default function GalleryHero() {
               className="text-xs sm:text-sm md:text-base text-gray-600 max-w-lg mx-auto leading-relaxed"
               style={{ fontFamily: 'var(--font-nunito)' }}
             >
-              A visual walkthrough of the joyful smiles, creative masterpieces and vibrant campus moments at InnoTots Preschool.
+              A visual walkthrough of the joyful smiles, creative masterpieces and vibrant campus moments at EduNova Preschool.
             </motion.p>
           </div>
 

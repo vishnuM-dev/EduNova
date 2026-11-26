@@ -91,7 +91,7 @@ export default function AboutHero() {
               className="text-3xl sm:text-5xl lg:text-6xl font-semibold text-[#07194F] tracking-tight leading-tight"
               style={{ fontFamily: 'var(--font-fredoka)' }}
             >
-              About InnoTots Preschool
+              About EduNova Preschool
             </h1>
 
             {/* Right Doodle Rays */}

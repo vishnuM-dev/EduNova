@@ -8,11 +8,11 @@ import WaveDivider from '@/components/animations/WaveDivider';
 import { programs } from '@/data/programs';
 
 export const metadata: Metadata = {
-  title: 'Programs & Activities | InnoTots Preschool',
-  description: 'Explore InnoTots Preschool programs: Playgroup, Nursery, LKG and UKG — crafted for children aged 1.5 to 5.5 years.',
+  title: 'Programs & Activities | EduNova Preschool',
+  description: 'Explore EduNova Preschool programs: Preschool, LKG and UKG — crafted for children aged 2.0 to 5.5 years.',
   openGraph: {
-    title: 'Programs & Activities | InnoTots Preschool',
-    description: 'Age-appropriate programs for every stage of early childhood at InnoTots Preschool.',
+    title: 'Programs & Activities | EduNova Preschool',
+    description: 'Age-appropriate programs for every stage of early childhood at EduNova Preschool.',
   },
 };
 

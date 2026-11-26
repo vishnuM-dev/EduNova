@@ -1,5 +1,7 @@
 'use client';
 
+import { useReducedMotion } from 'motion/react';
+
 interface FloatingBalloonProps {
   color?: string;
   delay?: number;
@@ -19,8 +21,9 @@ export default function FloatingBalloon({
   className = '',
   swayVariant = 1,
 }: FloatingBalloonProps) {
+  const shouldReduceMotion = useReducedMotion();
   const balloonColor = color || defaultColors[0];
-  const animName = `float-balloon-${swayVariant}`;
+  const animName = shouldReduceMotion ? undefined : `float-balloon-${swayVariant}`;
   const heightRatio = 86 / 44; // Proportional balloon + string viewBox ratio
 
   return (
@@ -43,23 +46,24 @@ export default function FloatingBalloon({
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full overflow-visible drop-shadow-xs"
       >
-        {/* Balloon Body */}
+        {/* Balloon Body: cx=22, cy=22, rx=17, ry=20 (bottom at y=42) */}
         <ellipse cx="22" cy="22" rx="17" ry="20" fill={balloonColor} />
 
         {/* Glossy Balloon Highlight */}
-        <ellipse cx="16" cy="15" rx="5" ry="7" fill="white" opacity="0.32" />
+        <ellipse cx="16" cy="15" rx="5" ry="7" fill="white" opacity="0.35" />
 
-        {/* Balloon Knot securely attached at bottom center (22, 42) */}
-        <polygon points="19,45 25,45 22,42" fill={balloonColor} />
+        {/* Balloon Tie Knot seamlessly connecting to bottom of balloon (y=42 to y=46) */}
+        <polygon points="19,46 25,46 22,42" fill={balloonColor} />
+        <circle cx="22" cy="46" r="1.8" fill={balloonColor} />
 
-        {/* Natural Balloon String attached seamlessly to knot base */}
+        {/* Natural Balloon String attached directly to the knot at (22, 46) */}
         <path
-          d="M22,45 C20,56 25,68 22,84"
+          d="M22,46 C19,56 25,67 20,76 C18,80 23,83 22,86"
           fill="none"
           stroke={balloonColor}
           strokeWidth="1.5"
           strokeLinecap="round"
-          opacity="0.7"
+          opacity="0.75"
         />
       </svg>
     </div>

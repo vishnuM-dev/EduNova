@@ -25,7 +25,7 @@ export default function DailySchedule() {
             badge="Routine & Rhythm"
             badgeColor="#572A8D"
             badgeBg="#F4EFF9"
-            title="A Day at InnoTots"
+            title="A Day at EduNova"
             subtitle="A glimpse into our balanced daily rhythm of joyful play, guided learning and mindful rest."
             center
           />

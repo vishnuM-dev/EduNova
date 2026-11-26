@@ -60,7 +60,7 @@ const values = [
   },
   {
     title: 'Joyful Learning',
-    description: 'Preschool should be the most fun chapter of a young child\'s life — at InnoTots, joyful memories come first.',
+    description: 'Preschool should be the most fun chapter of a young child\'s life — at EduNova, joyful memories come first.',
     color: '#572A8D',
     bg: '#F4EFF9',
     icon: Smile,

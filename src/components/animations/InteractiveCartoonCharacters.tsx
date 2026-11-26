@@ -222,7 +222,7 @@ export function RabbitHotAirBalloon({
         aria-label="Cute rabbit floating in colorful hot air balloon"
       >
         <svg viewBox="0 0 120 174" className="w-full h-full drop-shadow-md overflow-visible" fill="none">
-          {/* Balloon Canopy with InnoTots Palette Stripes */}
+          {/* Balloon Canopy with EduNova Palette Stripes */}
           <defs>
             <radialGradient id="balloonGlow" cx="40%" cy="30%" r="70%">
               <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.4" />
@@ -387,7 +387,7 @@ export function StorybookChildrenInteractiveLayer() {
       {/* 2. Center Girl (Pink outfit smiling on grass) */}
       <div className="absolute left-[34%] sm:left-[36%] bottom-[14%] sm:bottom-[16%] w-24 sm:w-32 h-24 sm:h-32 pointer-events-auto">
         <CharacterBubble
-          text="InnoTots is super fun!"
+          text="EduNova is super fun!"
           subtext="Come play with me!"
           emoji="💖"
           color="#FF3F68"

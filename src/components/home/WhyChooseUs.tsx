@@ -60,10 +60,10 @@ export default function WhyChooseUs() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <ScrollReveal>
           <SectionHeading
-            badge="The InnoTots Difference"
+            badge="The EduNova Difference"
             badgeColor="#572A8D"
             badgeBg="#F4EFF9"
-            title="Why Choose InnoTots?"
+            title="Why Choose EduNova?"
             subtitle="We go above and beyond to make every little learner's preschool years filled with magic, security and growth."
             center
           />
