@@ -1856,110 +1856,404 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__ = __turbopack_context__.i("[project]/node_modules/motion/dist/es/react.mjs [app-client] (ecmascript) <locals>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs [app-client] (ecmascript)");
 ;
-var _s = __turbopack_context__.k.signature();
+var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.signature(), _s2 = __turbopack_context__.k.signature();
 'use client';
 ;
 ;
-function CuteBird({ bodyColor = '#FFBA08', wingColor = '#08BFC1', size = 38, initialX = 0, initialY = 0, duration = 16, delay = 0, direction = 'hover-drift', className = '' }) {
+function usePrefersReducedMotion() {
     _s();
-    const [chirping, setChirping] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const transitionConfig = direction === 'left-to-right' || direction === 'right-to-left' ? {
-        x: {
-            duration,
-            repeat: Infinity,
-            ease: 'linear',
-            delay
-        },
-        y: {
-            duration: 4.5,
-            repeat: Infinity,
-            ease: 'easeInOut'
+    const [reduced, setReduced] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "usePrefersReducedMotion.useEffect": ()=>{
+            if (("TURBOPACK compile-time value", "object") === 'undefined' || !window.matchMedia) return;
+            const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const update = {
+                "usePrefersReducedMotion.useEffect.update": ()=>setReduced(mq.matches)
+            }["usePrefersReducedMotion.useEffect.update"];
+            update();
+            mq.addEventListener('change', update);
+            return ({
+                "usePrefersReducedMotion.useEffect": ()=>mq.removeEventListener('change', update)
+            })["usePrefersReducedMotion.useEffect"];
         }
-    } : {
+    }["usePrefersReducedMotion.useEffect"], []);
+    return reduced;
+}
+_s(usePrefersReducedMotion, "PAG4zvF6+IsK2eHB7xTPE8NJ12w=");
+function BirdIllustration({ bodyColor, wingColor, wingStyle, wingDuration, playState, reducedMotion, flipped = false }) {
+    const frontWingKeyframes = wingStyle === 'glide' ? 'bird-wing-glide' : 'bird-wing-flutter';
+    const backWingKeyframes = wingStyle === 'glide' ? 'bird-wing-back-glide' : 'bird-wing-back-flutter';
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+        className: "w-full h-full",
+        style: flipped ? {
+            transform: 'scaleX(-1)'
+        } : undefined,
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+            viewBox: "0 0 60 48",
+            className: "w-full h-full drop-shadow-xs overflow-visible",
+            fill: "none",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
+                    className: "bird-wing-back",
+                    style: reducedMotion ? undefined : {
+                        animationName: backWingKeyframes,
+                        animationDuration: `${wingDuration}s`,
+                        animationTimingFunction: 'ease-in-out',
+                        animationIterationCount: 'infinite',
+                        animationPlayState: playState
+                    },
+                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                        d: "M25,21 C23,10 34,8 37,17 C38,22 33,24 27,23 Z",
+                        fill: wingColor,
+                        opacity: 0.78
+                    }, void 0, false, {
+                        fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                        lineNumber: 102,
+                        columnNumber: 11
+                    }, this)
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 88,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
+                    className: "bird-tail-motion",
+                    style: reducedMotion ? undefined : {
+                        animationName: 'bird-tail-wag',
+                        animationDuration: `${Math.max(0.55, wingDuration * 0.7)}s`,
+                        animationTimingFunction: 'ease-in-out',
+                        animationIterationCount: 'infinite',
+                        animationPlayState: playState
+                    },
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                            d: "M10,26 L0,20 Q4,26 0,32 Z",
+                            fill: wingColor
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                            lineNumber: 124,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                            d: "M8,27 L-2,28",
+                            stroke: wingColor,
+                            strokeWidth: "2",
+                            strokeLinecap: "round"
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                            lineNumber: 125,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 110,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
+                    cx: "28",
+                    cy: "27",
+                    rx: "18",
+                    ry: "15",
+                    fill: bodyColor
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 129,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
+                    cx: "29",
+                    cy: "31",
+                    rx: "12",
+                    ry: "9",
+                    fill: "#FFFBE8",
+                    opacity: 0.65
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 131,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
+                    points: "44,23 54,26 44,30",
+                    fill: "#FF5E1E"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 134,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
+                    cx: "37",
+                    cy: "21",
+                    rx: "4.5",
+                    ry: "5.5",
+                    fill: "#FFFFFF"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 137,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
+                    cx: "38",
+                    cy: "21",
+                    rx: "2.5",
+                    ry: "3.5",
+                    fill: "#07194F"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 138,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                    cx: "39.5",
+                    cy: "19.5",
+                    r: "1.2",
+                    fill: "#FFFFFF"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 139,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
+                    cx: "33",
+                    cy: "28",
+                    rx: "3.2",
+                    ry: "2.2",
+                    fill: "#FF3F68",
+                    opacity: 0.6
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 141,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
+                    className: "bird-wing-front",
+                    style: reducedMotion ? undefined : {
+                        animationName: frontWingKeyframes,
+                        animationDuration: `${wingDuration}s`,
+                        animationTimingFunction: 'ease-in-out',
+                        animationIterationCount: 'infinite',
+                        animationPlayState: playState
+                    },
+                    children: [
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                            d: "M22,25 C26,13 38,15 39,24 C39,32 26,34 20,29 Z",
+                            fill: wingColor
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                            lineNumber: 158,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                            d: "M26,24 Q32,22 35,26",
+                            stroke: "#FFFFFF",
+                            strokeWidth: "1.5",
+                            strokeLinecap: "round",
+                            opacity: 0.65
+                        }, void 0, false, {
+                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                            lineNumber: 162,
+                            columnNumber: 11
+                        }, this)
+                    ]
+                }, void 0, true, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 144,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
+                    x1: "24",
+                    y1: "40",
+                    x2: "22",
+                    y2: "46",
+                    stroke: "#FF5E1E",
+                    strokeWidth: "2",
+                    strokeLinecap: "round"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 172,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
+                    x1: "22",
+                    y1: "46",
+                    x2: "19",
+                    y2: "46",
+                    stroke: "#FF5E1E",
+                    strokeWidth: "1.5",
+                    strokeLinecap: "round"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 173,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
+                    x1: "31",
+                    y1: "40",
+                    x2: "30",
+                    y2: "46",
+                    stroke: "#FF5E1E",
+                    strokeWidth: "2",
+                    strokeLinecap: "round"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 174,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
+                    x1: "30",
+                    y1: "46",
+                    x2: "27",
+                    y2: "46",
+                    stroke: "#FF5E1E",
+                    strokeWidth: "1.5",
+                    strokeLinecap: "round"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 175,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+            lineNumber: 86,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
+        fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+        lineNumber: 82,
+        columnNumber: 5
+    }, this);
+}
+_c = BirdIllustration;
+function CuteBird({ bodyColor = '#FFBA08', wingColor = '#08BFC1', size = 38, initialX = 0, initialY = 0, duration = 18, delay = 0, direction = 'hover-drift', className = '', top, bottom, curveProfile = 'gentle', curveDuration = 4.4, wingStyle = 'flutter', wingDuration, dutyCycle = '70', interactive, playState = 'running' }) {
+    _s1();
+    const shouldReduceMotion = usePrefersReducedMotion();
+    const [chirping, setChirping] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const isHoverDrift = direction === 'hover-drift';
+    const isInteractive = interactive ?? isHoverDrift;
+    const resolvedWingDuration = wingDuration ?? (wingStyle === 'glide' ? 1.85 : 0.44);
+    if (!isHoverDrift) {
+        if (shouldReduceMotion) {
+            return null;
+        }
+        const flightKeyframe = direction === 'right-to-left' ? `bird-fly-rtl-${dutyCycle}` : `bird-fly-ltr-${dutyCycle}`;
+        const curveKeyframe = `bird-curve-${curveProfile}`;
+        const isFlipped = direction === 'right-to-left';
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: `bird-flight-track bird-responsive-size aspect-[5/4] absolute left-0 pointer-events-none select-none ${className}`,
+            style: {
+                '--bird-size': `${size}px`,
+                top,
+                bottom,
+                animationName: flightKeyframe,
+                animationDuration: `${duration}s`,
+                animationDelay: `${delay}s`,
+                animationTimingFunction: 'linear',
+                animationIterationCount: 'infinite',
+                animationFillMode: 'both',
+                animationPlayState: playState,
+                willChange: playState === 'running' ? 'transform, opacity' : 'auto'
+            },
+            "aria-hidden": "true",
+            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                className: "bird-curve-motion w-full h-full",
+                style: {
+                    animationName: curveKeyframe,
+                    animationDuration: `${curveDuration}s`,
+                    animationDelay: `${delay * 0.5}s`,
+                    animationTimingFunction: 'ease-in-out',
+                    animationIterationCount: 'infinite',
+                    animationPlayState: playState
+                },
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BirdIllustration, {
+                    bodyColor: bodyColor,
+                    wingColor: wingColor,
+                    wingStyle: wingStyle,
+                    wingDuration: resolvedWingDuration,
+                    playState: playState,
+                    reducedMotion: shouldReduceMotion,
+                    flipped: isFlipped
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 253,
+                    columnNumber: 11
+                }, this)
+            }, void 0, false, {
+                fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                lineNumber: 242,
+                columnNumber: 9
+            }, this)
+        }, void 0, false, {
+            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+            lineNumber: 223,
+            columnNumber: 7
+        }, this);
+    }
+    // Standalone hover-drift mode (used on inner pages & calm reduced-motion hero)
+    const transitionConfig = {
         duration,
         repeat: Infinity,
         ease: 'easeInOut',
         delay
     };
-    const initialProps = direction === 'left-to-right' ? {
-        x: '-10vw',
-        y: initialY
-    } : direction === 'right-to-left' ? {
-        x: '110vw',
-        y: initialY
-    } : {
-        x: initialX,
-        y: initialY
-    };
-    const animateProps = direction === 'left-to-right' ? {
-        x: '110vw',
-        y: [
-            0,
-            -20,
-            10,
-            -25,
-            5,
-            0
-        ]
-    } : direction === 'right-to-left' ? {
-        x: '-10vw',
-        y: [
-            0,
-            -25,
-            8,
-            -20,
-            0
-        ]
-    } : {
-        x: [
-            0,
-            45,
-            -20,
-            30,
-            0
-        ],
-        y: [
-            0,
-            -18,
-            8,
-            -24,
-            0
-        ],
-        rotate: [
-            0,
-            5,
-            -4,
-            6,
-            0
-        ]
-    };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
-        initial: initialProps,
-        animate: animateProps,
-        transition: transitionConfig,
-        whileHover: {
-            scale: 1.25,
-            rotate: 10
+        initial: {
+            x: initialX,
+            y: initialY
         },
-        whileTap: {
-            scale: 0.9,
-            y: -20
+        animate: shouldReduceMotion ? {
+            x: initialX,
+            y: initialY,
+            rotate: 0
+        } : {
+            x: [
+                0,
+                45,
+                -20,
+                30,
+                0
+            ],
+            y: [
+                0,
+                -18,
+                8,
+                -24,
+                0
+            ],
+            rotate: [
+                0,
+                5,
+                -4,
+                6,
+                0
+            ]
         },
-        onClick: ()=>{
+        transition: shouldReduceMotion ? {
+            duration: 0
+        } : transitionConfig,
+        whileHover: isInteractive && !shouldReduceMotion ? {
+            scale: 1.2,
+            rotate: 8
+        } : undefined,
+        whileTap: isInteractive && !shouldReduceMotion ? {
+            scale: 0.92,
+            y: -12
+        } : undefined,
+        onClick: isInteractive ? ()=>{
             setChirping(true);
             setTimeout(()=>setChirping(false), 2000);
-        },
-        className: `absolute cursor-pointer select-none z-20 ${className}`,
+        } : undefined,
+        className: `absolute select-none ${isInteractive ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'} ${className}`,
         style: {
             width: size,
             height: size * 0.8
         },
-        "aria-label": "Happy little cartoon bird",
+        "aria-label": isInteractive ? 'Happy little cartoon bird' : undefined,
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "relative w-full h-full",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
-                    children: chirping && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
+                    children: isInteractive && chirping && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
                         initial: {
                             opacity: 0,
                             scale: 0.5,
@@ -1980,294 +2274,462 @@ function CuteBird({ bodyColor = '#FFBA08', wingColor = '#08BFC1', size = 38, ini
                             children: "🎶 Tweet!"
                         }, void 0, false, {
                             fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 87,
+                            lineNumber: 313,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                        lineNumber: 81,
+                        lineNumber: 307,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                    lineNumber: 79,
+                    lineNumber: 305,
                     columnNumber: 9
                 }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                    viewBox: "0 0 60 48",
-                    className: "w-full h-full drop-shadow-xs overflow-visible",
-                    fill: "none",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M8,26 L0,20 Q4,26 0,32 Z",
-                            fill: wingColor
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 94,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                            d: "M6,27 L-2,28",
-                            stroke: wingColor,
-                            strokeWidth: "2",
-                            strokeLinecap: "round"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 98,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                            cx: "28",
-                            cy: "27",
-                            rx: "18",
-                            ry: "15",
-                            fill: bodyColor
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 106,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                            cx: "29",
-                            cy: "31",
-                            rx: "12",
-                            ry: "9",
-                            fill: "#FFFBE8",
-                            opacity: 0.65
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 108,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("polygon", {
-                            points: "44,23 54,26 44,30",
-                            fill: "#FF5E1E"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 111,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                            cx: "37",
-                            cy: "21",
-                            rx: "4.5",
-                            ry: "5.5",
-                            fill: "#FFFFFF"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 114,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                            cx: "38",
-                            cy: "21",
-                            rx: "2.5",
-                            ry: "3.5",
-                            fill: "#07194F"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 115,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                            cx: "39.5",
-                            cy: "19.5",
-                            r: "1.2",
-                            fill: "#FFFFFF"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 116,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                            cx: "33",
-                            cy: "28",
-                            rx: "3.2",
-                            ry: "2.2",
-                            fill: "#FF3F68",
-                            opacity: 0.6
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 118,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].g, {
-                            animate: {
-                                rotate: [
-                                    -20,
-                                    35,
-                                    -20
-                                ],
-                                y: [
-                                    0,
-                                    -3,
-                                    0
-                                ]
-                            },
-                            transition: {
-                                duration: chirping ? 0.15 : 0.28,
-                                repeat: Infinity,
-                                ease: 'easeInOut'
-                            },
-                            style: {
-                                transformOrigin: '22px 26px'
-                            },
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M22,25 C26,14 38,16 38,24 C38,32 26,34 20,29 Z",
-                                    fill: wingColor
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                                    lineNumber: 133,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M26,24 Q32,22 34,26",
-                                    stroke: "#FFFFFF",
-                                    strokeWidth: "1.5",
-                                    strokeLinecap: "round",
-                                    opacity: 0.6
-                                }, void 0, false, {
-                                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                                    lineNumber: 138,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 121,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                            x1: "24",
-                            y1: "40",
-                            x2: "22",
-                            y2: "46",
-                            stroke: "#FF5E1E",
-                            strokeWidth: "2",
-                            strokeLinecap: "round"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 148,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                            x1: "22",
-                            y1: "46",
-                            x2: "19",
-                            y2: "46",
-                            stroke: "#FF5E1E",
-                            strokeWidth: "1.5",
-                            strokeLinecap: "round"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 149,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                            x1: "31",
-                            y1: "40",
-                            x2: "30",
-                            y2: "46",
-                            stroke: "#FF5E1E",
-                            strokeWidth: "2",
-                            strokeLinecap: "round"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 150,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                            x1: "30",
-                            y1: "46",
-                            x2: "27",
-                            y2: "46",
-                            stroke: "#FF5E1E",
-                            strokeWidth: "1.5",
-                            strokeLinecap: "round"
-                        }, void 0, false, {
-                            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                            lineNumber: 151,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(BirdIllustration, {
+                    bodyColor: bodyColor,
+                    wingColor: wingColor,
+                    wingStyle: wingStyle,
+                    wingDuration: chirping ? 0.16 : resolvedWingDuration,
+                    playState: playState,
+                    reducedMotion: shouldReduceMotion
+                }, void 0, false, {
                     fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                    lineNumber: 92,
+                    lineNumber: 318,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-            lineNumber: 77,
+            lineNumber: 304,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-        lineNumber: 63,
+        lineNumber: 276,
         columnNumber: 5
     }, this);
 }
-_s(CuteBird, "6tzGzN32JAPRdKlDyt1lDb3AsY8=");
-_c = CuteBird;
-function FlyingBirds() {
+_s1(CuteBird, "9Pa7OqmY3EVVTKbkSuzwJa4FbZQ=", false, function() {
+    return [
+        usePrefersReducedMotion
+    ];
+});
+_c1 = CuteBird;
+const BAND_CONFIGS = {
+    hero: [
+        {
+            id: 'hero-sunny',
+            bodyColor: '#FFBA08',
+            wingColor: '#08BFC1',
+            size: 42,
+            direction: 'left-to-right',
+            top: '10px',
+            duration: 20,
+            delay: -4,
+            dutyCycle: '75',
+            curveProfile: 'gentle',
+            curveDuration: 4.8,
+            wingStyle: 'glide',
+            wingDuration: 1.9
+        },
+        {
+            id: 'hero-teal',
+            bodyColor: '#08BFC1',
+            wingColor: '#FF3F68',
+            size: 34,
+            direction: 'right-to-left',
+            top: '36px',
+            duration: 24,
+            delay: 2.5,
+            dutyCycle: '65',
+            curveProfile: 'wave',
+            curveDuration: 3.9,
+            wingStyle: 'flutter',
+            wingDuration: 0.44,
+            responsiveClass: 'hidden sm:block'
+        },
+        {
+            id: 'hero-coral',
+            bodyColor: '#FF3F68',
+            wingColor: '#FFBA08',
+            size: 31,
+            direction: 'left-to-right',
+            bottom: '16px',
+            duration: 18,
+            delay: 5.5,
+            dutyCycle: '70',
+            curveProfile: 'swoop',
+            curveDuration: 5.2,
+            wingStyle: 'flutter',
+            wingDuration: 0.4
+        }
+    ],
+    'hero-welcome': [
+        {
+            id: 'hw-purple',
+            bodyColor: '#A75CE2',
+            wingColor: '#FFBA08',
+            size: 38,
+            direction: 'right-to-left',
+            top: '28%',
+            duration: 22,
+            delay: -2,
+            dutyCycle: '70',
+            curveProfile: 'swoop',
+            curveDuration: 5.4,
+            wingStyle: 'glide',
+            wingDuration: 1.85
+        },
+        {
+            id: 'hw-yellow',
+            bodyColor: '#FFBA08',
+            wingColor: '#FF3F68',
+            size: 30,
+            direction: 'left-to-right',
+            top: '56%',
+            duration: 25,
+            delay: 6,
+            dutyCycle: '65',
+            curveProfile: 'wave',
+            curveDuration: 3.8,
+            wingStyle: 'flutter',
+            wingDuration: 0.42,
+            responsiveClass: 'hidden md:block'
+        }
+    ],
+    'welcome-approach': [
+        {
+            id: 'wa-teal',
+            bodyColor: '#08BFC1',
+            wingColor: '#FFBA08',
+            size: 36,
+            direction: 'left-to-right',
+            top: '32%',
+            duration: 21,
+            delay: 1,
+            dutyCycle: '75',
+            curveProfile: 'gentle',
+            curveDuration: 4.6,
+            wingStyle: 'glide',
+            wingDuration: 1.95
+        },
+        {
+            id: 'wa-coral',
+            bodyColor: '#FF3F68',
+            wingColor: '#A75CE2',
+            size: 28,
+            direction: 'right-to-left',
+            top: '60%',
+            duration: 19,
+            delay: 8,
+            dutyCycle: '65',
+            curveProfile: 'wave',
+            curveDuration: 3.7,
+            wingStyle: 'flutter',
+            wingDuration: 0.4,
+            responsiveClass: 'hidden sm:block'
+        }
+    ],
+    'approach-programs': [
+        {
+            id: 'ap-yellow',
+            bodyColor: '#FFBA08',
+            wingColor: '#08BFC1',
+            size: 40,
+            direction: 'right-to-left',
+            top: '38%',
+            duration: 23,
+            delay: -5.5,
+            dutyCycle: '70',
+            curveProfile: 'swoop',
+            curveDuration: 5.3,
+            wingStyle: 'glide',
+            wingDuration: 2.0
+        }
+    ],
+    'programs-journey': [
+        {
+            id: 'pj-coral',
+            bodyColor: '#FF3F68',
+            wingColor: '#FFBA08',
+            size: 34,
+            direction: 'left-to-right',
+            top: '30%',
+            duration: 19,
+            delay: 2,
+            dutyCycle: '75',
+            curveProfile: 'wave',
+            curveDuration: 4.1,
+            wingStyle: 'flutter',
+            wingDuration: 0.45
+        },
+        {
+            id: 'pj-purple',
+            bodyColor: '#A75CE2',
+            wingColor: '#08BFC1',
+            size: 38,
+            direction: 'right-to-left',
+            top: '58%',
+            duration: 26,
+            delay: 9,
+            dutyCycle: '65',
+            curveProfile: 'gentle',
+            curveDuration: 4.9,
+            wingStyle: 'glide',
+            wingDuration: 1.85,
+            responsiveClass: 'hidden md:block'
+        }
+    ],
+    'journey-why': [
+        {
+            id: 'jw-teal',
+            bodyColor: '#08BFC1',
+            wingColor: '#FF3F68',
+            size: 35,
+            direction: 'right-to-left',
+            top: '40%',
+            duration: 20,
+            delay: -3,
+            dutyCycle: '75',
+            curveProfile: 'gentle',
+            curveDuration: 4.4,
+            wingStyle: 'flutter',
+            wingDuration: 0.46
+        }
+    ],
+    'why-environment': [
+        {
+            id: 'we-yellow',
+            bodyColor: '#FFBA08',
+            wingColor: '#A75CE2',
+            size: 40,
+            direction: 'left-to-right',
+            top: '32%',
+            duration: 24,
+            delay: 3.5,
+            dutyCycle: '70',
+            curveProfile: 'swoop',
+            curveDuration: 5.5,
+            wingStyle: 'glide',
+            wingDuration: 1.95
+        },
+        {
+            id: 'we-teal',
+            bodyColor: '#08BFC1',
+            wingColor: '#FFBA08',
+            size: 29,
+            direction: 'right-to-left',
+            top: '62%',
+            duration: 18,
+            delay: 10,
+            dutyCycle: '65',
+            curveProfile: 'wave',
+            curveDuration: 3.8,
+            wingStyle: 'flutter',
+            wingDuration: 0.41,
+            responsiveClass: 'hidden sm:block'
+        }
+    ],
+    'environment-cta': [
+        {
+            id: 'ec-yellow',
+            bodyColor: '#FFBA08',
+            wingColor: '#FF3F68',
+            size: 38,
+            direction: 'right-to-left',
+            top: '38%',
+            duration: 21,
+            delay: -4,
+            dutyCycle: '75',
+            curveProfile: 'gentle',
+            curveDuration: 4.7,
+            wingStyle: 'glide',
+            wingDuration: 1.85
+        }
+    ],
+    'cta-contact': [
+        {
+            id: 'cc-teal',
+            bodyColor: '#08BFC1',
+            wingColor: '#FFBA08',
+            size: 36,
+            direction: 'left-to-right',
+            top: '32%',
+            duration: 22,
+            delay: 1.5,
+            dutyCycle: '70',
+            curveProfile: 'wave',
+            curveDuration: 4.2,
+            wingStyle: 'glide',
+            wingDuration: 1.9
+        },
+        {
+            id: 'cc-coral',
+            bodyColor: '#FF3F68',
+            wingColor: '#FFBA08',
+            size: 30,
+            direction: 'right-to-left',
+            top: '60%',
+            duration: 19,
+            delay: 7.5,
+            dutyCycle: '65',
+            curveProfile: 'swoop',
+            curveDuration: 5.1,
+            wingStyle: 'flutter',
+            wingDuration: 0.43,
+            responsiveClass: 'hidden sm:block'
+        }
+    ],
+    'contact-footer': [
+        {
+            id: 'cf-purple',
+            bodyColor: '#A75CE2',
+            wingColor: '#FFBA08',
+            size: 34,
+            direction: 'left-to-right',
+            top: '38%',
+            duration: 23,
+            delay: -5,
+            dutyCycle: '70',
+            curveProfile: 'gentle',
+            curveDuration: 4.8,
+            wingStyle: 'glide',
+            wingDuration: 1.9
+        }
+    ]
+};
+function FlyingBirds({ band = 'hero', className = '' }) {
+    _s2();
+    const shouldReduceMotion = usePrefersReducedMotion();
+    const containerRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [isNearViewport, setIsNearViewport] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(true);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "FlyingBirds.useEffect": ()=>{
+            const el = containerRef.current;
+            if (!el || typeof IntersectionObserver === 'undefined' || shouldReduceMotion) {
+                return;
+            }
+            const observer = new IntersectionObserver({
+                "FlyingBirds.useEffect": (entries)=>{
+                    const entry = entries[0];
+                    if (entry) {
+                        setIsNearViewport(entry.isIntersecting);
+                    }
+                }
+            }["FlyingBirds.useEffect"], {
+                rootMargin: '350px 0px'
+            });
+            observer.observe(el);
+            return ({
+                "FlyingBirds.useEffect": ()=>observer.disconnect()
+            })["FlyingBirds.useEffect"];
+        }
+    }["FlyingBirds.useEffect"], [
+        shouldReduceMotion
+    ]);
+    const birds = BAND_CONFIGS[band];
+    const playState = isNearViewport ? 'running' : 'paused';
+    if (shouldReduceMotion) {
+        if (band !== 'hero') {
+            return null;
+        }
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: `pointer-events-none absolute inset-0 overflow-x-clip z-[5] ${className}`,
+            "aria-hidden": "true",
+            children: [
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CuteBird, {
+                    bodyColor: "#FFBA08",
+                    wingColor: "#08BFC1",
+                    size: 40,
+                    interactive: false,
+                    className: "top-[3%] left-[44%]"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 676,
+                    columnNumber: 9
+                }, this),
+                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CuteBird, {
+                    bodyColor: "#08BFC1",
+                    wingColor: "#FF3F68",
+                    size: 32,
+                    interactive: false,
+                    className: "hidden sm:block bottom-[5%] left-[12%]"
+                }, void 0, false, {
+                    fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+                    lineNumber: 683,
+                    columnNumber: 9
+                }, this)
+            ]
+        }, void 0, true, {
+            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+            lineNumber: 672,
+            columnNumber: 7
+        }, this);
+    }
+    const birdNodes = birds.map((bird)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CuteBird, {
+            bodyColor: bird.bodyColor,
+            wingColor: bird.wingColor,
+            size: bird.size,
+            direction: bird.direction,
+            top: bird.top,
+            bottom: bird.bottom,
+            duration: bird.duration,
+            delay: bird.delay,
+            dutyCycle: bird.dutyCycle,
+            curveProfile: bird.curveProfile,
+            curveDuration: bird.curveDuration,
+            wingStyle: bird.wingStyle,
+            wingDuration: bird.wingDuration,
+            interactive: false,
+            playState: playState,
+            className: bird.responsiveClass
+        }, bird.id, false, {
+            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+            lineNumber: 695,
+            columnNumber: 5
+        }, this));
+    if (band === 'hero') {
+        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            ref: containerRef,
+            className: `pointer-events-none absolute inset-0 overflow-x-clip z-[5] ${className}`,
+            "aria-hidden": "true",
+            children: birdNodes
+        }, void 0, false, {
+            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+            lineNumber: 718,
+            columnNumber: 7
+        }, this);
+    }
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "pointer-events-none absolute inset-0 overflow-hidden z-10",
+        ref: containerRef,
+        className: `relative w-full h-0 overflow-visible pointer-events-none z-[5] ${className}`,
         "aria-hidden": "true",
-        children: [
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CuteBird, {
-                bodyColor: "#FFBA08",
-                wingColor: "#08BFC1",
-                size: 46,
-                initialX: "68%",
-                initialY: "12%",
-                duration: 12,
-                delay: 0.2,
-                className: "pointer-events-auto"
-            }, void 0, false, {
-                fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                lineNumber: 162,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CuteBird, {
-                bodyColor: "#08BFC1",
-                wingColor: "#FF3F68",
-                size: 34,
-                initialX: "25%",
-                initialY: "8%",
-                duration: 15,
-                delay: 2,
-                className: "pointer-events-auto hidden sm:block"
-            }, void 0, false, {
-                fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                lineNumber: 174,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(CuteBird, {
-                bodyColor: "#FF3F68",
-                wingColor: "#FFBA08",
-                size: 30,
-                initialX: "86%",
-                initialY: "30%",
-                duration: 10,
-                delay: 1.2,
-                className: "pointer-events-auto hidden md:block"
-            }, void 0, false, {
-                fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-                lineNumber: 186,
-                columnNumber: 7
-            }, this)
-        ]
-    }, void 0, true, {
+        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+            className: "absolute left-0 right-0 -top-20 sm:-top-24 h-40 sm:h-48 overflow-x-clip",
+            children: birdNodes
+        }, void 0, false, {
+            fileName: "[project]/src/components/animations/FlyingBirds.tsx",
+            lineNumber: 734,
+            columnNumber: 7
+        }, this)
+    }, void 0, false, {
         fileName: "[project]/src/components/animations/FlyingBirds.tsx",
-        lineNumber: 160,
+        lineNumber: 729,
         columnNumber: 5
     }, this);
 }
-_c1 = FlyingBirds;
-var _c, _c1;
-__turbopack_context__.k.register(_c, "CuteBird");
-__turbopack_context__.k.register(_c1, "FlyingBirds");
+_s2(FlyingBirds, "JxVVu7IqGpyt/KwzHE4jRgHDWio=", false, function() {
+    return [
+        usePrefersReducedMotion
+    ];
+});
+_c2 = FlyingBirds;
+var _c, _c1, _c2;
+__turbopack_context__.k.register(_c, "BirdIllustration");
+__turbopack_context__.k.register(_c1, "CuteBird");
+__turbopack_context__.k.register(_c2, "FlyingBirds");
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }
@@ -4441,7 +4903,9 @@ function HeroSection() {
                 lineNumber: 31,
                 columnNumber: 7
             }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animations$2f$FlyingBirds$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animations$2f$FlyingBirds$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                band: "hero"
+            }, void 0, false, {
                 fileName: "[project]/src/components/home/HeroSection.tsx",
                 lineNumber: 34,
                 columnNumber: 7
@@ -5623,7 +6087,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animati
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$SectionHeading$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/SectionHeading.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animations$2f$PinkMascot$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/animations/PinkMascot.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animations$2f$FlyingButterflies$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/animations/FlyingButterflies.tsx [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animations$2f$FlyingBirds$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/animations/FlyingBirds.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/client/app-dir/link.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs [app-client] (ecmascript) <export default as ArrowRight>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$circle$2d$check$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__CheckCircle2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/circle-check.mjs [app-client] (ecmascript) <export default as CheckCircle2>");
@@ -5632,7 +6095,6 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sparkles.mjs [app-client] (ecmascript) <export default as Sparkles>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$heart$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Heart$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/heart.mjs [app-client] (ecmascript) <export default as Heart>");
 'use client';
-;
 ;
 ;
 ;
@@ -5682,7 +6144,7 @@ function WelcomeSection() {
                 "aria-hidden": "true"
             }, void 0, false, {
                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                lineNumber: 24,
+                lineNumber: 23,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
@@ -5709,12 +6171,12 @@ function WelcomeSection() {
                     fill: "#FF3F68"
                 }, void 0, false, {
                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                    lineNumber: 36,
+                    lineNumber: 35,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                lineNumber: 31,
+                lineNumber: 30,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
@@ -5742,29 +6204,12 @@ function WelcomeSection() {
                     fill: "#08BFC1"
                 }, void 0, false, {
                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                    lineNumber: 43,
+                    lineNumber: 42,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                lineNumber: 38,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "absolute top-12 right-8 hidden lg:block pointer-events-auto",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$animations$2f$FlyingBirds$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["CuteBird"], {
-                    bodyColor: "#FFBA08",
-                    wingColor: "#FF3F68",
-                    size: 36,
-                    duration: 14
-                }, void 0, false, {
-                    fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                    lineNumber: 48,
-                    columnNumber: 9
-                }, this)
-            }, void 0, false, {
-                fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                lineNumber: 47,
+                lineNumber: 37,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5784,12 +6229,12 @@ function WelcomeSection() {
                                                 size: 64
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                lineNumber: 59,
+                                                lineNumber: 53,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                            lineNumber: 58,
+                                            lineNumber: 52,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5800,12 +6245,12 @@ function WelcomeSection() {
                                                 duration: 8
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                lineNumber: 64,
+                                                lineNumber: 58,
                                                 columnNumber: 19
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                            lineNumber: 63,
+                                            lineNumber: 57,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5819,20 +6264,20 @@ function WelcomeSection() {
                                                     className: "w-full h-auto object-cover select-none pointer-events-none"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                    lineNumber: 69,
+                                                    lineNumber: 63,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     className: "absolute inset-0 bg-gradient-to-t from-black/10 via-transparent to-transparent pointer-events-none"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                    lineNumber: 77,
+                                                    lineNumber: 71,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                            lineNumber: 68,
+                                            lineNumber: 62,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$motion$2f$dist$2f$es$2f$react$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["motion"].div, {
@@ -5855,7 +6300,7 @@ function WelcomeSection() {
                                                     children: "🎈"
                                                 }, void 0, false, {
                                                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                    lineNumber: 86,
+                                                    lineNumber: 80,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5868,7 +6313,7 @@ function WelcomeSection() {
                                                             children: "Every Day is Fun!"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                            lineNumber: 90,
+                                                            lineNumber: 84,
                                                             columnNumber: 21
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5879,35 +6324,35 @@ function WelcomeSection() {
                                                             children: "Hands-on exploration"
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                            lineNumber: 93,
+                                                            lineNumber: 87,
                                                             columnNumber: 21
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                    lineNumber: 89,
+                                                    lineNumber: 83,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                            lineNumber: 81,
+                                            lineNumber: 75,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                    lineNumber: 56,
+                                    lineNumber: 50,
                                     columnNumber: 15
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                lineNumber: 55,
+                                lineNumber: 49,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                            lineNumber: 54,
+                            lineNumber: 48,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5923,7 +6368,7 @@ function WelcomeSection() {
                                         subtitle: "A warm, joyful sanctuary where early childhood is celebrated and every little mind is empowered to thrive."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                        lineNumber: 105,
+                                        lineNumber: 99,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5934,7 +6379,7 @@ function WelcomeSection() {
                                         children: "At EduNova Preschool, we believe that the early years are the most transformative chapter of a child's life. Our thoughtfully designed spaces encourage children to explore, imagine and grow at their own pace while feeling completely safe, loved and supported."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                        lineNumber: 113,
+                                        lineNumber: 107,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -5945,7 +6390,7 @@ function WelcomeSection() {
                                         children: "Through guided play, creative expression, music and social activities, we help children build genuine confidence, emotional resilience and an enduring love for learning."
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                        lineNumber: 117,
+                                        lineNumber: 111,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -5972,12 +6417,12 @@ function WelcomeSection() {
                                                             size: 16
                                                         }, void 0, false, {
                                                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                            lineNumber: 131,
+                                                            lineNumber: 125,
                                                             columnNumber: 23
                                                         }, this)
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                        lineNumber: 130,
+                                                        lineNumber: 124,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -5988,18 +6433,18 @@ function WelcomeSection() {
                                                         children: item.text
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                        lineNumber: 133,
+                                                        lineNumber: 127,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, item.text, true, {
                                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                lineNumber: 124,
+                                                lineNumber: 118,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                        lineNumber: 122,
+                                        lineNumber: 116,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$client$2f$app$2d$dir$2f$link$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -6014,48 +6459,48 @@ function WelcomeSection() {
                                                 children: "Learn More About Us"
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                lineNumber: 145,
+                                                lineNumber: 139,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
                                                 size: 16
                                             }, void 0, false, {
                                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                                lineNumber: 146,
+                                                lineNumber: 140,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                        lineNumber: 140,
+                                        lineNumber: 134,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                                lineNumber: 104,
+                                lineNumber: 98,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                            lineNumber: 103,
+                            lineNumber: 97,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                    lineNumber: 52,
+                    lineNumber: 46,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/src/components/home/WelcomeSection.tsx",
-                lineNumber: 51,
+                lineNumber: 45,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/home/WelcomeSection.tsx",
-        lineNumber: 22,
+        lineNumber: 21,
         columnNumber: 5
     }, this);
 }

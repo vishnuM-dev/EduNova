@@ -31,7 +31,7 @@ export default function HeroSection() {
       <DriftingCloudsLayer />
 
       {/* Background Flying Birds */}
-      <FlyingBirds />
+      <FlyingBirds band="hero" />
 
       {/* Background Fluttering Butterflies */}
       <FlyingButterflies />

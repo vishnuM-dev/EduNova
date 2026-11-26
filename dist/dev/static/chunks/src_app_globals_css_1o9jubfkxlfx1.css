@@ -505,6 +505,10 @@
     top: calc(var(--spacing) * -16);
   }
 
+  .-top-20 {
+    top: calc(var(--spacing) * -20);
+  }
+
   .top-0 {
     top: 0;
   }
@@ -591,6 +595,10 @@
 
   .top-44 {
     top: calc(var(--spacing) * 44);
+  }
+
+  .top-\[3\%\] {
+    top: 3%;
   }
 
   .top-\[32\%\] {
@@ -801,6 +809,10 @@
     bottom: calc(var(--spacing) * 28);
   }
 
+  .bottom-\[5\%\] {
+    bottom: 5%;
+  }
+
   .bottom-\[10\%\] {
     bottom: 10%;
   }
@@ -973,6 +985,10 @@
     left: 34%;
   }
 
+  .left-\[44\%\] {
+    left: 44%;
+  }
+
   .left-\[52\%\] {
     left: 52%;
   }
@@ -1003,6 +1019,10 @@
 
   .z-50 {
     z-index: 50;
+  }
+
+  .z-\[5\] {
+    z-index: 5;
   }
 
   .order-1 {
@@ -1188,8 +1208,16 @@
     display: table;
   }
 
+  .aspect-\[5\/4\] {
+    aspect-ratio: 5 / 4;
+  }
+
   .aspect-\[16\/10\] {
     aspect-ratio: 16 / 10;
+  }
+
+  .h-0 {
+    height: 0;
   }
 
   .h-1 {
@@ -1776,6 +1804,10 @@
 
   .overflow-x-auto {
     overflow-x: auto;
+  }
+
+  .overflow-x-clip {
+    overflow-x: clip;
   }
 
   .overflow-x-hidden {
@@ -3373,6 +3405,10 @@
       top: calc(var(--spacing) * -14);
     }
 
+    .sm\:-top-24 {
+      top: calc(var(--spacing) * -24);
+    }
+
     .sm\:top-4 {
       top: calc(var(--spacing) * 4);
     }
@@ -3615,6 +3651,10 @@
 
     .sm\:h-32 {
       height: calc(var(--spacing) * 32);
+    }
+
+    .sm\:h-48 {
+      height: calc(var(--spacing) * 48);
     }
 
     .sm\:h-52 {
@@ -4393,11 +4433,324 @@ nextjs-portal, [data-nextjs-toast], [data-next-badge] {
   transform: translateY(0);
 }
 
+@keyframes bird-fly-ltr-65 {
+  0% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  66%, 98% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  99% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+}
+
+@keyframes bird-fly-ltr-70 {
+  0% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  71%, 98% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  99% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+}
+
+@keyframes bird-fly-ltr-75 {
+  0% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  76%, 98% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  99% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+}
+
+@keyframes bird-fly-rtl-65 {
+  0% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  66%, 98% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  99% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+}
+
+@keyframes bird-fly-rtl-70 {
+  0% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  71%, 98% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  99% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+}
+
+@keyframes bird-fly-rtl-75 {
+  0% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  76%, 98% {
+    opacity: 0;
+    transform: translate3d(-96px, 0, 0);
+  }
+
+  99% {
+    opacity: 0;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+  }
+}
+
+@keyframes bird-curve-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-3.5deg);
+  }
+
+  25% {
+    transform: translate3d(0, -14px, 0) rotate(0);
+  }
+
+  50% {
+    transform: translate3d(0, 0, 0) rotate(3.5deg);
+  }
+
+  75% {
+    transform: translate3d(0, 12px, 0) rotate(0);
+  }
+}
+
+@keyframes bird-curve-wave {
+  0%, 100% {
+    transform: translate3d(0, 4px, 0) rotate(-4.5deg);
+  }
+
+  25% {
+    transform: translate3d(0, -16px, 0) rotate(.5deg);
+  }
+
+  50% {
+    transform: translate3d(0, -2px, 0) rotate(4.5deg);
+  }
+
+  75% {
+    transform: translate3d(0, 15px, 0) rotate(-1deg);
+  }
+}
+
+@keyframes bird-curve-swoop {
+  0%, 100% {
+    transform: translate3d(0, 6px, 0) rotate(-5deg);
+  }
+
+  30% {
+    transform: translate3d(0, -20px, 0) rotate(1deg);
+  }
+
+  58% {
+    transform: translate3d(0, -6px, 0) rotate(5deg);
+  }
+
+  82% {
+    transform: translate3d(0, 18px, 0) rotate(-1.5deg);
+  }
+}
+
+@keyframes bird-wing-flutter {
+  0%, 100% {
+    transform: rotate(-24deg) scaleY(1);
+  }
+
+  50% {
+    transform: rotate(34deg) scaleY(.84);
+  }
+}
+
+@keyframes bird-wing-back-flutter {
+  0%, 100% {
+    transform: rotate(-10deg) scaleY(.95);
+  }
+
+  50% {
+    transform: rotate(22deg) scaleY(.75);
+  }
+}
+
+@keyframes bird-wing-glide {
+  0%, 100% {
+    transform: rotate(-26deg) scaleY(1);
+  }
+
+  14% {
+    transform: rotate(32deg) scaleY(.84);
+  }
+
+  28% {
+    transform: rotate(-22deg) scaleY(1);
+  }
+
+  42% {
+    transform: rotate(28deg) scaleY(.86);
+  }
+
+  62%, 82% {
+    transform: rotate(-5deg) scaleY(.96);
+  }
+}
+
+@keyframes bird-wing-back-glide {
+  0%, 100% {
+    transform: rotate(-12deg) scaleY(.95);
+  }
+
+  14% {
+    transform: rotate(22deg) scaleY(.75);
+  }
+
+  28% {
+    transform: rotate(-10deg) scaleY(.95);
+  }
+
+  42% {
+    transform: rotate(18deg) scaleY(.78);
+  }
+
+  62%, 82% {
+    transform: rotate(2deg) scaleY(.92);
+  }
+}
+
+@keyframes bird-tail-wag {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.bird-wing-front {
+  transform-box: view-box;
+  transform-origin: 22px 25px;
+}
+
+.bird-wing-back {
+  transform-box: view-box;
+  transform-origin: 25px 21px;
+}
+
+.bird-tail-motion {
+  transform-box: view-box;
+  transform-origin: 10px 27px;
+}
+
+.bird-responsive-size {
+  width: clamp(calc(var(--bird-size, 36px) * .75), calc(var(--bird-size, 36px) * .45 + 2vw), var(--bird-size, 36px));
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition-duration: .01ms !important;
     animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
+  }
+
+  .bird-flight-track, .bird-curve-motion, .bird-wing-front, .bird-wing-back, .bird-tail-motion {
+    animation: none !important;
   }
 
   .reveal {

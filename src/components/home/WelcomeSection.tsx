@@ -6,7 +6,6 @@ import ScrollReveal from '@/components/animations/ScrollReveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import PinkMascot from '@/components/animations/PinkMascot';
 import { Butterfly } from '@/components/animations/FlyingButterflies';
-import { CuteBird } from '@/components/animations/FlyingBirds';
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, HeartHandshake, Shield, Sparkles, Heart } from 'lucide-react';
 
@@ -42,11 +41,6 @@ export default function WelcomeSection() {
       >
         <Heart size={16} fill="#08BFC1" />
       </motion.div>
-
-      {/* Gentle Floating Bird near Section Title */}
-      <div className="absolute top-12 right-8 hidden lg:block pointer-events-auto">
-        <CuteBird bodyColor="#FFBA08" wingColor="#FF3F68" size={36} duration={14} />
-      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">

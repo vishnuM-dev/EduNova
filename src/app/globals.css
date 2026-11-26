@@ -157,12 +157,229 @@ nextjs-portal,
   transform: translateY(0);
 }
 
+/* Flying Birds GPU-Composited Animations */
+@keyframes bird-fly-ltr-65 {
+  0% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+  65% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+  66%, 98% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 0;
+  }
+  99% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-fly-ltr-70 {
+  0% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+  71%, 98% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 0;
+  }
+  99% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-fly-ltr-75 {
+  0% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+  76%, 98% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 0;
+  }
+  99% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-fly-rtl-65 {
+  0% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+  65% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+  66%, 98% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 0;
+  }
+  99% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-fly-rtl-70 {
+  0% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+  70% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+  71%, 98% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 0;
+  }
+  99% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-fly-rtl-75 {
+  0% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 1;
+  }
+  76%, 98% {
+    transform: translate3d(-96px, 0, 0);
+    opacity: 0;
+  }
+  99% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 96px), 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes bird-curve-gentle {
+  0%, 100% { transform: translate3d(0, 0px, 0) rotate(-3.5deg); }
+  25% { transform: translate3d(0, -14px, 0) rotate(0deg); }
+  50% { transform: translate3d(0, 0px, 0) rotate(3.5deg); }
+  75% { transform: translate3d(0, 12px, 0) rotate(0deg); }
+}
+
+@keyframes bird-curve-wave {
+  0%, 100% { transform: translate3d(0, 4px, 0) rotate(-4.5deg); }
+  25% { transform: translate3d(0, -16px, 0) rotate(0.5deg); }
+  50% { transform: translate3d(0, -2px, 0) rotate(4.5deg); }
+  75% { transform: translate3d(0, 15px, 0) rotate(-1deg); }
+}
+
+@keyframes bird-curve-swoop {
+  0%, 100% { transform: translate3d(0, 6px, 0) rotate(-5deg); }
+  30% { transform: translate3d(0, -20px, 0) rotate(1deg); }
+  58% { transform: translate3d(0, -6px, 0) rotate(5deg); }
+  82% { transform: translate3d(0, 18px, 0) rotate(-1.5deg); }
+}
+
+@keyframes bird-wing-flutter {
+  0%, 100% { transform: rotate(-24deg) scaleY(1); }
+  50% { transform: rotate(34deg) scaleY(0.84); }
+}
+
+@keyframes bird-wing-back-flutter {
+  0%, 100% { transform: rotate(-10deg) scaleY(0.95); }
+  50% { transform: rotate(22deg) scaleY(0.75); }
+}
+
+@keyframes bird-wing-glide {
+  0%, 100% { transform: rotate(-26deg) scaleY(1); }
+  14% { transform: rotate(32deg) scaleY(0.84); }
+  28% { transform: rotate(-22deg) scaleY(1); }
+  42% { transform: rotate(28deg) scaleY(0.86); }
+  62%, 82% { transform: rotate(-5deg) scaleY(0.96); }
+}
+
+@keyframes bird-wing-back-glide {
+  0%, 100% { transform: rotate(-12deg) scaleY(0.95); }
+  14% { transform: rotate(22deg) scaleY(0.75); }
+  28% { transform: rotate(-10deg) scaleY(0.95); }
+  42% { transform: rotate(18deg) scaleY(0.78); }
+  62%, 82% { transform: rotate(2deg) scaleY(0.92); }
+}
+
+@keyframes bird-tail-wag {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.bird-wing-front {
+  transform-box: view-box;
+  transform-origin: 22px 25px;
+}
+
+.bird-wing-back {
+  transform-box: view-box;
+  transform-origin: 25px 21px;
+}
+
+.bird-tail-motion {
+  transform-box: view-box;
+  transform-origin: 10px 27px;
+}
+
+.bird-responsive-size {
+  width: clamp(calc(var(--bird-size, 36px) * 0.75), calc(var(--bird-size, 36px) * 0.45 + 2vw), var(--bird-size, 36px));
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .bird-flight-track,
+  .bird-curve-motion,
+  .bird-wing-front,
+  .bird-wing-back,
+  .bird-tail-motion {
+    animation: none !important;
   }
   .reveal {
     opacity: 1;
