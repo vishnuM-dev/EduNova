@@ -22,7 +22,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden pt-6 pb-16 sm:pt-10 sm:pb-20 lg:pt-14 lg:pb-24 select-none"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 select-none"
       style={{
         background: 'linear-gradient(180deg, #F0FAFA 0%, #E3F6F4 60%, #FFFFFF 100%)',
       }}
@@ -37,14 +37,14 @@ export default function HeroSection() {
       <FlyingButterflies />
 
       {/* Floating playful shapes matching EduNova palette */}
-      <FloatingShape shape="circle" color="#FF3F68" size={60} delay={0} duration={5} className="absolute top-14 left-6 sm:left-12 pointer-events-none" opacity={0.14} />
-      <FloatingShape shape="star" color="#FFBA08" size={42} delay={1.5} duration={5.5} className="absolute top-24 left-1/3 pointer-events-none" opacity={0.22} />
-      <FloatingShape shape="circle" color="#A75CE2" size={46} delay={0.8} duration={5.2} className="absolute top-32 right-20 sm:right-28 pointer-events-none" opacity={0.14} />
+      <FloatingShape shape="circle" color="#FF3F68" size={60} delay={0} duration={5} className="absolute top-28 left-6 sm:left-12 pointer-events-none" opacity={0.14} />
+      <FloatingShape shape="star" color="#FFBA08" size={42} delay={1.5} duration={5.5} className="absolute top-36 left-1/3 pointer-events-none" opacity={0.22} />
+      <FloatingShape shape="circle" color="#A75CE2" size={46} delay={0.8} duration={5.2} className="absolute top-44 right-20 sm:right-28 pointer-events-none" opacity={0.14} />
       <FloatingShape shape="triangle" color="#08BFC1" size={38} delay={2} duration={5.8} className="absolute bottom-28 left-8 pointer-events-none" opacity={0.18} />
       <FloatingShape shape="star" color="#FF3F68" size={32} delay={3} duration={6.2} className="absolute bottom-16 right-16 pointer-events-none" opacity={0.22} />
 
       {/* Floating Coral Balloon on Left Margin */}
-      <div className="absolute top-20 sm:top-24 left-3 sm:left-8 z-20 pointer-events-auto hidden sm:block">
+      <div className="absolute top-32 sm:top-36 left-3 sm:left-8 z-20 pointer-events-auto hidden sm:block">
         <FloatingBalloonsGroup variant="hero-left" />
       </div>
 

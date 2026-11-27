@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/19jt2enwvaeyo.css","style"]
+:HL["/_next/static/css/bedc31dbb2245a0f.css","style"]
 :HL["https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800&display=swap","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"admissions-contact","h":64,"c":"$Q2"}]]
-0:{"b":"rsV_CZ4Ul8B5rj20oXNI5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"ZCbEOHuALGt_zNrhiu1_w","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

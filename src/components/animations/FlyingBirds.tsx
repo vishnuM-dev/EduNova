@@ -2,6 +2,18 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, type Transition } from 'motion/react';
+import {
+  FlyerIllustrationPicker,
+  type FlyerType,
+  ButterflyIllustration,
+  BeeIllustration,
+  PaperPlaneIllustration,
+  KiteIllustration,
+  BalloonIllustration,
+  SoapBubblesIllustration,
+} from './CuteFlyers';
+
+export type { FlyerType } from './CuteFlyers';
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -36,10 +48,12 @@ export type FlyingBirdsBand =
   | 'contact-footer';
 
 export interface FlyingBirdProps {
+  type?: FlyerType;
   initialX?: string | number;
   initialY?: string | number;
   bodyColor?: string;
   wingColor?: string;
+  accentColor?: string;
   size?: number;
   duration?: number;
   delay?: number;
@@ -66,7 +80,7 @@ interface BirdSvgProps {
   flipped?: boolean;
 }
 
-function BirdIllustration({
+export function BirdIllustration({
   bodyColor,
   wingColor,
   wingStyle,
@@ -179,12 +193,15 @@ function BirdIllustration({
 }
 
 /**
- * Reusable cartoon bird supporting both cross-screen GPU-composited flight paths
+ * Reusable CuteFlyer / CuteBird supporting both cross-screen GPU-composited flight paths
  * (`left-to-right` / `right-to-left`) and standalone decorative `hover-drift`.
+ * Supports all preschool flyer types: birds, butterflies, bumblebees, paper planes, kites, balloons, and bubbles.
  */
 export function CuteBird({
+  type = 'bird',
   bodyColor = '#FFBA08',
   wingColor = '#08BFC1',
+  accentColor = '#FF3F68',
   size = 38,
   initialX = 0,
   initialY = 0,
@@ -204,10 +221,43 @@ export function CuteBird({
 }: FlyingBirdProps) {
   const shouldReduceMotion = usePrefersReducedMotion();
   const [chirping, setChirping] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const isHoverDrift = direction === 'hover-drift';
   const isInteractive = interactive ?? isHoverDrift;
   const resolvedWingDuration = wingDuration ?? (wingStyle === 'glide' ? 1.85 : 0.44);
+
+  const isFlipped = direction === 'right-to-left';
+
+  // Render the flyer graphic according to type
+  const renderFlyerGraphic = (hovering: boolean) => {
+    if (type === 'bird' || !type) {
+      return (
+        <BirdIllustration
+          bodyColor={bodyColor}
+          wingColor={wingColor}
+          wingStyle={wingStyle}
+          wingDuration={chirping ? 0.16 : resolvedWingDuration}
+          playState={playState}
+          reducedMotion={shouldReduceMotion}
+          flipped={isFlipped}
+        />
+      );
+    }
+
+    return (
+      <FlyerIllustrationPicker
+        type={type}
+        primaryColor={bodyColor}
+        secondaryColor={wingColor}
+        accentColor={accentColor}
+        playState={playState}
+        reducedMotion={shouldReduceMotion}
+        flipped={isFlipped}
+        hovered={hovering}
+      />
+    );
+  };
 
   if (!isHoverDrift) {
     if (shouldReduceMotion) {
@@ -217,7 +267,6 @@ export function CuteBird({
     const flightKeyframe =
       direction === 'right-to-left' ? `bird-fly-rtl-${dutyCycle}` : `bird-fly-ltr-${dutyCycle}`;
     const curveKeyframe = `bird-curve-${curveProfile}`;
-    const isFlipped = direction === 'right-to-left';
 
     return (
       <div
@@ -250,15 +299,7 @@ export function CuteBird({
             animationPlayState: playState,
           }}
         >
-          <BirdIllustration
-            bodyColor={bodyColor}
-            wingColor={wingColor}
-            wingStyle={wingStyle}
-            wingDuration={resolvedWingDuration}
-            playState={playState}
-            reducedMotion={shouldReduceMotion}
-            flipped={isFlipped}
-          />
+          {renderFlyerGraphic(false)}
         </div>
       </div>
     );
@@ -270,6 +311,25 @@ export function CuteBird({
     repeat: Infinity,
     ease: 'easeInOut',
     delay,
+  };
+
+  const getChirpText = () => {
+    switch (type) {
+      case 'butterfly':
+        return '🌸 Flutter!';
+      case 'bee':
+        return '🍯 Buzzzz!';
+      case 'airplane':
+        return '✈️ Whoosh!';
+      case 'kite':
+        return '🪁 Soar!';
+      case 'balloon':
+        return '🎈 Up we go!';
+      case 'bubbles':
+        return '🫧 Pop!';
+      default:
+        return '🎶 Tweet!';
+    }
   };
 
   return (
@@ -287,6 +347,8 @@ export function CuteBird({
       transition={shouldReduceMotion ? { duration: 0 } : transitionConfig}
       whileHover={isInteractive && !shouldReduceMotion ? { scale: 1.2, rotate: 8 } : undefined}
       whileTap={isInteractive && !shouldReduceMotion ? { scale: 0.92, y: -12 } : undefined}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
       onClick={
         isInteractive
           ? () => {
@@ -298,8 +360,8 @@ export function CuteBird({
       className={`absolute select-none ${
         isInteractive ? 'cursor-pointer pointer-events-auto' : 'pointer-events-none'
       } ${className}`}
-      style={{ width: size, height: size * 0.8 }}
-      aria-label={isInteractive ? 'Happy little cartoon bird' : undefined}
+      style={{ width: size, height: size * 0.82 }}
+      aria-label={isInteractive ? `Happy cheerful ${type || 'bird'}` : undefined}
     >
       <div className="relative w-full h-full">
         <AnimatePresence>
@@ -310,28 +372,26 @@ export function CuteBird({
               exit={{ opacity: 0, scale: 0.6, y: -30 }}
               className="absolute -top-6 -right-2 bg-white px-2 py-0.5 rounded-full shadow-xs text-[10px] font-bold text-[#FF3F68] border border-[#FFBA08]/50 flex items-center gap-1 z-30 pointer-events-none whitespace-nowrap"
             >
-              <span>🎶 Tweet!</span>
+              <span>{getChirpText()}</span>
             </motion.div>
           )}
         </AnimatePresence>
 
-        <BirdIllustration
-          bodyColor={bodyColor}
-          wingColor={wingColor}
-          wingStyle={wingStyle}
-          wingDuration={chirping ? 0.16 : resolvedWingDuration}
-          playState={playState}
-          reducedMotion={shouldReduceMotion}
-        />
+        {renderFlyerGraphic(isHovered)}
       </div>
     </motion.div>
   );
 }
 
-interface CorridorBirdSpec {
+// Named alias for cleaner imports
+export const CuteFlyer = CuteBird;
+
+export interface CorridorFlyerSpec {
   id: string;
-  bodyColor: string;
-  wingColor: string;
+  type?: FlyerType;
+  bodyColor?: string;
+  wingColor?: string;
+  accentColor?: string;
   size: number;
   direction: 'left-to-right' | 'right-to-left';
   top?: string;
@@ -341,15 +401,21 @@ interface CorridorBirdSpec {
   dutyCycle: BirdDutyCycle;
   curveProfile: BirdCurveProfile;
   curveDuration: number;
-  wingStyle: BirdWingStyle;
-  wingDuration: number;
+  wingStyle?: BirdWingStyle;
+  wingDuration?: number;
   responsiveClass?: string;
 }
 
-const BAND_CONFIGS: Record<FlyingBirdsBand, CorridorBirdSpec[]> = {
+/**
+ * Curated Multi-Flyer Band Configurations:
+ * Delivers a diverse, neat, clear variety of preschool sky elements
+ * (Butterflies, Bumblebees, Paper Planes, Summer Kites, Hot Air Balloons, Bubbles, and Birds).
+ */
+const BAND_CONFIGS: Record<FlyingBirdsBand, CorridorFlyerSpec[]> = {
   hero: [
     {
-      id: 'hero-sunny',
+      id: 'hero-sunny-bird',
+      type: 'bird',
       bodyColor: '#FFBA08',
       wingColor: '#08BFC1',
       size: 42,
@@ -364,24 +430,25 @@ const BAND_CONFIGS: Record<FlyingBirdsBand, CorridorBirdSpec[]> = {
       wingDuration: 1.9,
     },
     {
-      id: 'hero-teal',
-      bodyColor: '#08BFC1',
-      wingColor: '#FF3F68',
+      id: 'hero-butterfly',
+      type: 'butterfly',
+      bodyColor: '#FF3F68',
+      wingColor: '#08BFC1',
+      accentColor: '#FFBA08',
       size: 34,
       direction: 'right-to-left',
       top: '36px',
-      duration: 24,
+      duration: 23,
       delay: 2.5,
       dutyCycle: '65',
       curveProfile: 'wave',
       curveDuration: 3.9,
-      wingStyle: 'flutter',
-      wingDuration: 0.44,
       responsiveClass: 'hidden sm:block',
     },
     {
-      id: 'hero-coral',
-      bodyColor: '#FF3F68',
+      id: 'hero-teal-bird',
+      type: 'bird',
+      bodyColor: '#08BFC1',
       wingColor: '#FFBA08',
       size: 31,
       direction: 'left-to-right',
@@ -396,10 +463,13 @@ const BAND_CONFIGS: Record<FlyingBirdsBand, CorridorBirdSpec[]> = {
     },
   ],
   'hero-welcome': [
+    // Theme: Fluttering Butterfly Meadow
     {
-      id: 'hw-purple',
+      id: 'hw-purple-butterfly',
+      type: 'butterfly',
       bodyColor: '#A75CE2',
       wingColor: '#FFBA08',
+      accentColor: '#FF3F68',
       size: 38,
       direction: 'right-to-left',
       top: '28%',
@@ -408,14 +478,14 @@ const BAND_CONFIGS: Record<FlyingBirdsBand, CorridorBirdSpec[]> = {
       dutyCycle: '70',
       curveProfile: 'swoop',
       curveDuration: 5.4,
-      wingStyle: 'glide',
-      wingDuration: 1.85,
     },
     {
-      id: 'hw-yellow',
-      bodyColor: '#FFBA08',
-      wingColor: '#FF3F68',
-      size: 30,
+      id: 'hw-coral-butterfly',
+      type: 'butterfly',
+      bodyColor: '#FF3F68',
+      wingColor: '#08BFC1',
+      accentColor: '#FFBA08',
+      size: 32,
       direction: 'left-to-right',
       top: '56%',
       duration: 25,
@@ -423,209 +493,282 @@ const BAND_CONFIGS: Record<FlyingBirdsBand, CorridorBirdSpec[]> = {
       dutyCycle: '65',
       curveProfile: 'wave',
       curveDuration: 3.8,
-      wingStyle: 'flutter',
-      wingDuration: 0.42,
       responsiveClass: 'hidden md:block',
     },
   ],
   'welcome-approach': [
+    // Theme: Busy Little Bees & High Sunny Glider
     {
-      id: 'wa-teal',
-      bodyColor: '#08BFC1',
-      wingColor: '#FFBA08',
-      size: 36,
+      id: 'wa-chubby-bee',
+      type: 'bee',
+      bodyColor: '#FFBA08',
+      wingColor: '#07194F',
+      accentColor: '#08BFC1',
+      size: 38,
       direction: 'left-to-right',
       top: '32%',
-      duration: 21,
+      duration: 20,
       delay: 1,
       dutyCycle: '75',
-      curveProfile: 'gentle',
-      curveDuration: 4.6,
-      wingStyle: 'glide',
-      wingDuration: 1.95,
+      curveProfile: 'wave',
+      curveDuration: 4.4,
     },
     {
-      id: 'wa-coral',
+      id: 'wa-coral-bird',
+      type: 'bird',
       bodyColor: '#FF3F68',
       wingColor: '#A75CE2',
-      size: 28,
+      size: 29,
       direction: 'right-to-left',
       top: '60%',
-      duration: 19,
+      duration: 21,
       delay: 8,
       dutyCycle: '65',
-      curveProfile: 'wave',
-      curveDuration: 3.7,
-      wingStyle: 'flutter',
-      wingDuration: 0.4,
+      curveProfile: 'gentle',
+      curveDuration: 4.2,
+      wingStyle: 'glide',
+      wingDuration: 1.85,
       responsiveClass: 'hidden sm:block',
     },
   ],
   'approach-programs': [
+    // Theme: Imagination Origami Paper Airplane
     {
-      id: 'ap-yellow',
-      bodyColor: '#FFBA08',
+      id: 'ap-paper-airplane',
+      type: 'airplane',
+      bodyColor: '#FFFFFF',
       wingColor: '#08BFC1',
-      size: 40,
+      accentColor: '#FF3F68',
+      size: 42,
       direction: 'right-to-left',
-      top: '38%',
-      duration: 23,
-      delay: -5.5,
+      top: '36%',
+      duration: 20,
+      delay: -4.5,
       dutyCycle: '70',
       curveProfile: 'swoop',
-      curveDuration: 5.3,
-      wingStyle: 'glide',
-      wingDuration: 2.0,
+      curveDuration: 5.2,
+    },
+    {
+      id: 'ap-teal-butterfly',
+      type: 'butterfly',
+      bodyColor: '#08BFC1',
+      wingColor: '#FFBA08',
+      accentColor: '#FF3F68',
+      size: 30,
+      direction: 'left-to-right',
+      top: '58%',
+      duration: 24,
+      delay: 5,
+      dutyCycle: '65',
+      curveProfile: 'wave',
+      curveDuration: 3.9,
+      responsiveClass: 'hidden sm:block',
     },
   ],
   'programs-journey': [
+    // Theme: Summer Breeze Diamond Kite & Joyful Bird
     {
-      id: 'pj-coral',
+      id: 'pj-diamond-kite',
+      type: 'kite',
       bodyColor: '#FF3F68',
       wingColor: '#FFBA08',
-      size: 34,
+      accentColor: '#08BFC1',
+      size: 44,
       direction: 'left-to-right',
-      top: '30%',
-      duration: 19,
+      top: '26%',
+      duration: 24,
       delay: 2,
       dutyCycle: '75',
-      curveProfile: 'wave',
-      curveDuration: 4.1,
-      wingStyle: 'flutter',
-      wingDuration: 0.45,
+      curveProfile: 'gentle',
+      curveDuration: 4.6,
     },
     {
-      id: 'pj-purple',
+      id: 'pj-purple-bird',
+      type: 'bird',
       bodyColor: '#A75CE2',
       wingColor: '#08BFC1',
-      size: 38,
+      size: 34,
       direction: 'right-to-left',
       top: '58%',
-      duration: 26,
+      duration: 22,
       delay: 9,
       dutyCycle: '65',
-      curveProfile: 'gentle',
-      curveDuration: 4.9,
-      wingStyle: 'glide',
-      wingDuration: 1.85,
+      curveProfile: 'wave',
+      curveDuration: 4.2,
+      wingStyle: 'flutter',
+      wingDuration: 0.44,
       responsiveClass: 'hidden md:block',
     },
   ],
   'journey-why': [
+    // Theme: Garden Friends - Friendly Bee & Golden Butterfly
     {
-      id: 'jw-teal',
-      bodyColor: '#08BFC1',
-      wingColor: '#FF3F68',
-      size: 35,
+      id: 'jw-friendly-bee',
+      type: 'bee',
+      bodyColor: '#FFBA08',
+      wingColor: '#07194F',
+      accentColor: '#08BFC1',
+      size: 37,
       direction: 'right-to-left',
-      top: '40%',
-      duration: 20,
+      top: '38%',
+      duration: 19,
       delay: -3,
       dutyCycle: '75',
+      curveProfile: 'wave',
+      curveDuration: 4.2,
+    },
+    {
+      id: 'jw-coral-butterfly',
+      type: 'butterfly',
+      bodyColor: '#FF3F68',
+      wingColor: '#FFBA08',
+      accentColor: '#A75CE2',
+      size: 30,
+      direction: 'left-to-right',
+      top: '62%',
+      duration: 23,
+      delay: 6,
+      dutyCycle: '65',
       curveProfile: 'gentle',
       curveDuration: 4.4,
-      wingStyle: 'flutter',
-      wingDuration: 0.46,
+      responsiveClass: 'hidden sm:block',
     },
   ],
   'why-environment': [
+    // Theme: Sky Adventure - Mini Hot Air Balloon & Paper Plane
     {
-      id: 'we-yellow',
-      bodyColor: '#FFBA08',
-      wingColor: '#A75CE2',
-      size: 40,
+      id: 'we-balloon',
+      type: 'balloon',
+      bodyColor: '#FF3F68',
+      wingColor: '#08BFC1',
+      accentColor: '#FFBA08',
+      size: 46,
       direction: 'left-to-right',
-      top: '32%',
-      duration: 24,
+      top: '28%',
+      duration: 27,
       delay: 3.5,
       dutyCycle: '70',
-      curveProfile: 'swoop',
-      curveDuration: 5.5,
-      wingStyle: 'glide',
-      wingDuration: 1.95,
+      curveProfile: 'gentle',
+      curveDuration: 5.6,
     },
     {
-      id: 'we-teal',
-      bodyColor: '#08BFC1',
-      wingColor: '#FFBA08',
-      size: 29,
+      id: 'we-airplane',
+      type: 'airplane',
+      bodyColor: '#FFFFFF',
+      wingColor: '#A75CE2',
+      accentColor: '#FFBA08',
+      size: 36,
       direction: 'right-to-left',
-      top: '62%',
-      duration: 18,
-      delay: 10,
+      top: '60%',
+      duration: 19,
+      delay: 9,
       dutyCycle: '65',
-      curveProfile: 'wave',
-      curveDuration: 3.8,
-      wingStyle: 'flutter',
-      wingDuration: 0.41,
+      curveProfile: 'swoop',
+      curveDuration: 4.6,
       responsiveClass: 'hidden sm:block',
     },
   ],
   'environment-cta': [
+    // Theme: Translucent Soap Bubbles & Drifting Kite
     {
-      id: 'ec-yellow',
-      bodyColor: '#FFBA08',
+      id: 'ec-soap-bubbles',
+      type: 'bubbles',
+      bodyColor: '#08BFC1',
       wingColor: '#FF3F68',
-      size: 38,
+      accentColor: '#FFBA08',
+      size: 46,
       direction: 'right-to-left',
-      top: '38%',
-      duration: 21,
+      top: '36%',
+      duration: 22,
       delay: -4,
       dutyCycle: '75',
       curveProfile: 'gentle',
-      curveDuration: 4.7,
-      wingStyle: 'glide',
-      wingDuration: 1.85,
+      curveDuration: 4.8,
+    },
+    {
+      id: 'ec-summer-kite',
+      type: 'kite',
+      bodyColor: '#FFBA08',
+      wingColor: '#FF3F68',
+      accentColor: '#08BFC1',
+      size: 40,
+      direction: 'left-to-right',
+      top: '56%',
+      duration: 25,
+      delay: 6,
+      dutyCycle: '65',
+      curveProfile: 'wave',
+      curveDuration: 4.4,
+      responsiveClass: 'hidden sm:block',
     },
   ],
   'cta-contact': [
+    // Theme: Joyful Bird & Cheerful Butterfly
     {
-      id: 'cc-teal',
-      bodyColor: '#08BFC1',
-      wingColor: '#FFBA08',
-      size: 36,
+      id: 'cc-sunny-bird',
+      type: 'bird',
+      bodyColor: '#FFBA08',
+      wingColor: '#08BFC1',
+      size: 38,
       direction: 'left-to-right',
       top: '32%',
-      duration: 22,
+      duration: 21,
       delay: 1.5,
       dutyCycle: '70',
       curveProfile: 'wave',
-      curveDuration: 4.2,
+      curveDuration: 4.3,
       wingStyle: 'glide',
       wingDuration: 1.9,
     },
     {
-      id: 'cc-coral',
+      id: 'cc-butterfly',
+      type: 'butterfly',
       bodyColor: '#FF3F68',
-      wingColor: '#FFBA08',
-      size: 30,
+      wingColor: '#A75CE2',
+      accentColor: '#FFBA08',
+      size: 32,
       direction: 'right-to-left',
       top: '60%',
-      duration: 19,
+      duration: 20,
       delay: 7.5,
       dutyCycle: '65',
       curveProfile: 'swoop',
-      curveDuration: 5.1,
-      wingStyle: 'flutter',
-      wingDuration: 0.43,
+      curveDuration: 4.8,
       responsiveClass: 'hidden sm:block',
     },
   ],
   'contact-footer': [
+    // Theme: Sunset Paper Airplane & Evening Butterfly
     {
-      id: 'cf-purple',
-      bodyColor: '#A75CE2',
+      id: 'cf-paper-plane',
+      type: 'airplane',
+      bodyColor: '#FFFFFF',
       wingColor: '#FFBA08',
-      size: 34,
+      accentColor: '#FF3F68',
+      size: 38,
       direction: 'left-to-right',
-      top: '38%',
-      duration: 23,
+      top: '36%',
+      duration: 22,
       delay: -5,
       dutyCycle: '70',
-      curveProfile: 'gentle',
+      curveProfile: 'swoop',
       curveDuration: 4.8,
-      wingStyle: 'glide',
-      wingDuration: 1.9,
+    },
+    {
+      id: 'cf-lavender-butterfly',
+      type: 'butterfly',
+      bodyColor: '#A75CE2',
+      wingColor: '#08BFC1',
+      accentColor: '#FFBA08',
+      size: 29,
+      direction: 'right-to-left',
+      top: '58%',
+      duration: 24,
+      delay: 8,
+      dutyCycle: '65',
+      curveProfile: 'gentle',
+      curveDuration: 4.4,
+      responsiveClass: 'hidden md:block',
     },
   ],
 };
@@ -660,7 +803,7 @@ export default function FlyingBirds({ band = 'hero', className = '' }: FlyingBir
     return () => observer.disconnect();
   }, [shouldReduceMotion]);
 
-  const birds = BAND_CONFIGS[band];
+  const flyers = BAND_CONFIGS[band] || BAND_CONFIGS.hero;
   const playState = isNearViewport ? 'running' : 'paused';
 
   if (shouldReduceMotion) {
@@ -670,10 +813,11 @@ export default function FlyingBirds({ band = 'hero', className = '' }: FlyingBir
 
     return (
       <div
-        className={`pointer-events-none absolute inset-0 overflow-x-clip z-[5] ${className}`}
+        className={`pointer-events-none absolute inset-x-0 top-20 bottom-0 overflow-x-clip z-[5] ${className}`}
         aria-hidden="true"
       >
         <CuteBird
+          type="bird"
           bodyColor="#FFBA08"
           wingColor="#08BFC1"
           size={40}
@@ -681,6 +825,7 @@ export default function FlyingBirds({ band = 'hero', className = '' }: FlyingBir
           className="top-[3%] left-[44%]"
         />
         <CuteBird
+          type="butterfly"
           bodyColor="#08BFC1"
           wingColor="#FF3F68"
           size={32}
@@ -691,25 +836,27 @@ export default function FlyingBirds({ band = 'hero', className = '' }: FlyingBir
     );
   }
 
-  const birdNodes = birds.map((bird) => (
+  const flyerNodes = flyers.map((flyer) => (
     <CuteBird
-      key={bird.id}
-      bodyColor={bird.bodyColor}
-      wingColor={bird.wingColor}
-      size={bird.size}
-      direction={bird.direction}
-      top={bird.top}
-      bottom={bird.bottom}
-      duration={bird.duration}
-      delay={bird.delay}
-      dutyCycle={bird.dutyCycle}
-      curveProfile={bird.curveProfile}
-      curveDuration={bird.curveDuration}
-      wingStyle={bird.wingStyle}
-      wingDuration={bird.wingDuration}
+      key={flyer.id}
+      type={flyer.type}
+      bodyColor={flyer.bodyColor}
+      wingColor={flyer.wingColor}
+      accentColor={flyer.accentColor}
+      size={flyer.size}
+      direction={flyer.direction}
+      top={flyer.top}
+      bottom={flyer.bottom}
+      duration={flyer.duration}
+      delay={flyer.delay}
+      dutyCycle={flyer.dutyCycle}
+      curveProfile={flyer.curveProfile}
+      curveDuration={flyer.curveDuration}
+      wingStyle={flyer.wingStyle}
+      wingDuration={flyer.wingDuration}
       interactive={false}
       playState={playState}
-      className={bird.responsiveClass}
+      className={flyer.responsiveClass}
     />
   ));
 
@@ -717,10 +864,10 @@ export default function FlyingBirds({ band = 'hero', className = '' }: FlyingBir
     return (
       <div
         ref={containerRef}
-        className={`pointer-events-none absolute inset-0 overflow-x-clip z-[5] ${className}`}
+        className={`pointer-events-none absolute inset-x-0 top-20 bottom-0 overflow-x-clip z-[5] ${className}`}
         aria-hidden="true"
       >
-        {birdNodes}
+        {flyerNodes}
       </div>
     );
   }
@@ -732,8 +879,11 @@ export default function FlyingBirds({ band = 'hero', className = '' }: FlyingBir
       aria-hidden="true"
     >
       <div className="absolute left-0 right-0 -top-20 sm:-top-24 h-40 sm:h-48 overflow-x-clip">
-        {birdNodes}
+        {flyerNodes}
       </div>
     </div>
   );
 }
+
+// Multi-flyer alias
+export const PlayfulSkyCorridor = FlyingBirds;

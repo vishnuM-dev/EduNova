@@ -22,7 +22,7 @@
 }
 
 html {
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -30,7 +30,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-nunito);
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   position: relative;
 }
@@ -348,6 +348,63 @@ nextjs-portal,
   50% { transform: rotate(4deg); }
 }
 
+/* Bumblebee Rapid Wing Flutter & Bobbing */
+@keyframes bee-wing-rapid {
+  0%, 100% { transform: rotate(-26deg) scaleY(1); }
+  50% { transform: rotate(34deg) scaleY(0.68); }
+}
+
+@keyframes bee-wing-back-rapid {
+  0%, 100% { transform: rotate(-14deg) scaleY(0.9); }
+  50% { transform: rotate(26deg) scaleY(0.62); }
+}
+
+@keyframes bee-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3.5px); }
+}
+
+/* Butterfly 3D Wing Flap */
+@keyframes butterfly-wing-left {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(65deg); }
+}
+
+@keyframes butterfly-wing-right {
+  0%, 100% { transform: rotateY(0deg); }
+  50% { transform: rotateY(-65deg); }
+}
+
+/* Kite Sway and Tail Ripple */
+@keyframes kite-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(8deg); }
+}
+
+@keyframes kite-tail-sway {
+  0%, 100% { transform: rotate(9deg); }
+  50% { transform: rotate(-11deg); }
+}
+
+/* Paper Airplane Pitch & Glide */
+@keyframes plane-pitch {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+
+/* Mini Hot Air Balloon Buoyant Drift */
+@keyframes balloon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Shimmering Bubble Wobble */
+@keyframes bubble-wobble {
+  0%, 100% { transform: scale(1) translateY(0); }
+  33% { transform: scale(1.05, 0.95) translateY(-2.5px); }
+  66% { transform: scale(0.96, 1.04) translateY(-5px); }
+}
+
 .bird-wing-front {
   transform-box: view-box;
   transform-origin: 22px 25px;
@@ -361,6 +418,21 @@ nextjs-portal,
 .bird-tail-motion {
   transform-box: view-box;
   transform-origin: 10px 27px;
+}
+
+.bee-wing-front {
+  transform-box: view-box;
+  transform-origin: 24px 18px;
+}
+
+.bee-wing-back {
+  transform-box: view-box;
+  transform-origin: 21px 16px;
+}
+
+.kite-tail {
+  transform-box: view-box;
+  transform-origin: 26px 42px;
 }
 
 .bird-responsive-size {
@@ -378,7 +450,10 @@ nextjs-portal,
   .bird-curve-motion,
   .bird-wing-front,
   .bird-wing-back,
-  .bird-tail-motion {
+  .bird-tail-motion,
+  .bee-wing-front,
+  .bee-wing-back,
+  .kite-tail {
     animation: none !important;
   }
   .reveal {

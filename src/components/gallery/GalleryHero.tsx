@@ -10,25 +10,28 @@ import { CuteBird } from '@/components/animations/FlyingBirds';
 export default function GalleryHero() {
   return (
     <section
-      className="relative overflow-hidden pt-8 pb-16 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24 select-none"
+      className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 select-none"
       style={{ backgroundColor: '#FFF9F2' }}
     >
       {/* Background Decorative Ambient Shapes */}
       <div
-        className="absolute top-10 left-[15%] w-64 h-64 rounded-full bg-[#FFE1E9]/40 blur-3xl pointer-events-none -z-10"
+        className="absolute top-24 left-[15%] w-64 h-64 rounded-full bg-[#FFE1E9]/40 blur-3xl pointer-events-none -z-10"
         aria-hidden="true"
       />
       <div
-        className="absolute top-10 right-[15%] w-64 h-64 rounded-full bg-[#DDF5EC]/40 blur-3xl pointer-events-none -z-10"
+        className="absolute top-24 right-[15%] w-64 h-64 rounded-full bg-[#DDF5EC]/40 blur-3xl pointer-events-none -z-10"
         aria-hidden="true"
       />
 
-      {/* Fluttering Butterflies & Birds */}
-      <div className="absolute top-6 left-1/4 pointer-events-auto">
+      {/* Whimsical Sky Flyers: Summer Kite, Butterfly & Floating Bubbles */}
+      <div className="absolute top-24 left-[18%] pointer-events-auto hidden sm:block">
+        <CuteBird type="kite" bodyColor="#FF3F68" wingColor="#FFBA08" accentColor="#08BFC1" size={38} duration={15} />
+      </div>
+      <div className="absolute top-24 left-1/3 pointer-events-auto">
         <Butterfly color="#FF3F68" size={26} duration={11} />
       </div>
-      <div className="absolute top-12 right-1/4 pointer-events-auto hidden sm:block">
-        <CuteBird bodyColor="#FFBA08" wingColor="#08BFC1" size={36} duration={15} />
+      <div className="absolute top-28 right-1/4 pointer-events-auto hidden sm:block">
+        <CuteBird type="bubbles" bodyColor="#08BFC1" wingColor="#FF3F68" accentColor="#FFBA08" size={40} duration={14} />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">

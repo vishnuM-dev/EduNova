@@ -39,7 +39,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col overflow-x-hidden antialiased text-[#07194F] bg-white selection:bg-[#FF3F68]/20 selection:text-[#07194F]">
+      <body className="min-h-screen flex flex-col overflow-x-clip antialiased text-[#07194F] bg-white selection:bg-[#FF3F68]/20 selection:text-[#07194F]">
         <SparkleEffect />
         <Navbar />
         <main className="flex-1">{children}</main>

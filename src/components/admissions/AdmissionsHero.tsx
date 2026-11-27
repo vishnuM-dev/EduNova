@@ -15,7 +15,7 @@ import { CuteBird } from '@/components/animations/FlyingBirds';
 export default function AdmissionsHero() {
   return (
     <section
-      className="relative overflow-hidden pt-10 pb-16 md:pt-16 md:pb-24 select-none"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-28 md:pt-36 md:pb-24 select-none"
       style={{ background: 'linear-gradient(180deg, #F7F0FD 0%, #E6F7F5 100%)' }}
     >
       {/* Subtle Animated Pastel Ambient Glow */}
@@ -39,24 +39,27 @@ export default function AdmissionsHero() {
       />
 
       {/* Decorative Drifting Clouds */}
-      <AnimatedCloud size={90} delay={0} duration={22} className="absolute top-6 left-[5%]" />
-      <AnimatedCloud size={75} delay={3} duration={18} className="absolute top-14 right-[7%]" />
+      <AnimatedCloud size={90} delay={0} duration={22} className="absolute top-22 left-[5%]" />
+      <AnimatedCloud size={75} delay={3} duration={18} className="absolute top-28 right-[7%]" />
 
-      {/* Fluttering Butterflies & Birds */}
-      <div className="absolute top-8 left-12 pointer-events-auto">
-        <Butterfly color="#FF3F68" size={26} duration={11} />
+      {/* Whimsical Sky Flyers: Chubby Bumblebee, Butterfly & Cute Bird */}
+      <div className="absolute top-24 left-8 sm:left-14 pointer-events-auto">
+        <CuteBird type="bee" bodyColor="#FFBA08" wingColor="#07194F" accentColor="#08BFC1" size={38} duration={12} />
       </div>
-      <div className="absolute top-16 right-16 pointer-events-auto hidden sm:block">
-        <CuteBird bodyColor="#FFBA08" wingColor="#08BFC1" size={36} duration={14} />
+      <div className="absolute top-32 right-10 sm:right-20 pointer-events-auto hidden sm:block">
+        <CuteBird type="bird" bodyColor="#FFBA08" wingColor="#08BFC1" size={36} duration={14} />
+      </div>
+      <div className="absolute top-40 left-24 pointer-events-auto hidden md:block">
+        <Butterfly color="#FF3F68" size={26} duration={11} />
       </div>
 
       {/* Twinkling Stars */}
-      <TwinklingStar size={26} color="#A75CE2" delay={0.5} duration={3.2} className="absolute top-12 left-16 pointer-events-none" />
+      <TwinklingStar size={26} color="#A75CE2" delay={0.5} duration={3.2} className="absolute top-28 left-16 pointer-events-none" />
       <TwinklingStar size={20} color="#08BFC1" delay={1.3} duration={3.8} className="absolute bottom-20 right-20 pointer-events-none" />
-      <TwinklingStar size={22} color="#FFBA08" delay={2.1} duration={4.2} className="absolute top-8 right-28 pointer-events-none" />
+      <TwinklingStar size={22} color="#FFBA08" delay={2.1} duration={4.2} className="absolute top-24 right-28 pointer-events-none" />
 
       {/* Subtle Background Floating Shapes */}
-      <FloatingShape shape="star" color="#FFBA08" size={55} delay={0} duration={6} className="absolute top-8 right-10 pointer-events-none" opacity={0.2} />
+      <FloatingShape shape="star" color="#FFBA08" size={55} delay={0} duration={6} className="absolute top-24 right-10 pointer-events-none" opacity={0.2} />
       <FloatingShape shape="circle" color="#FF3F68" size={75} delay={1} duration={5.5} className="absolute bottom-16 left-8 pointer-events-none" opacity={0.15} />
 
       {/* 4 Pastel Floating Balloons near outer hero edges */}

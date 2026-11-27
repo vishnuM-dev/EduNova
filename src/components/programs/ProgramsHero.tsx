@@ -14,26 +14,29 @@ import { programs } from '@/data/programs';
 export default function ProgramsHero() {
   return (
     <section
-      className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20 md:pt-20 md:pb-28 select-none"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-28 select-none"
       style={{ background: 'linear-gradient(180deg, #FFFBEC 0%, #E6F7F5 100%)' }}
     >
       {/* Decorative Drifting Clouds & Twinkling Stars */}
-      <AnimatedCloud size={80} delay={0} duration={20} className="absolute top-4 sm:top-6 left-[2%] sm:left-[6%]" />
-      <AnimatedCloud size={65} delay={3} duration={18} className="absolute top-10 sm:top-16 right-[3%] sm:right-[8%]" />
-      <TwinklingStar color="#FFBA08" size={20} delay={0.4} className="absolute top-8 sm:top-10 left-[18%] sm:left-[22%] pointer-events-none" />
-      <TwinklingStar color="#FF3F68" size={16} delay={1.2} className="absolute top-12 sm:top-14 right-[20%] sm:right-[25%] pointer-events-none" />
+      <AnimatedCloud size={80} delay={0} duration={20} className="absolute top-20 sm:top-24 left-[2%] sm:left-[6%]" />
+      <AnimatedCloud size={65} delay={3} duration={18} className="absolute top-28 sm:top-32 right-[3%] sm:right-[8%]" />
+      <TwinklingStar color="#FFBA08" size={20} delay={0.4} className="absolute top-24 sm:top-28 left-[18%] sm:left-[22%] pointer-events-none" />
+      <TwinklingStar color="#FF3F68" size={16} delay={1.2} className="absolute top-28 sm:top-32 right-[20%] sm:right-[25%] pointer-events-none" />
 
-      {/* Fluttering Butterflies & Birds */}
-      <div className="absolute top-12 right-12 pointer-events-auto">
+      {/* Whimsical Sky Flyers: Paper Airplane, Butterfly & Cute Bird */}
+      <div className="absolute top-24 right-8 sm:right-16 pointer-events-auto">
+        <CuteBird type="airplane" bodyColor="#FFFFFF" wingColor="#08BFC1" accentColor="#FF3F68" size={38} duration={14} />
+      </div>
+      <div className="absolute top-36 right-28 pointer-events-auto hidden md:block">
         <Butterfly color="#FF3F68" size={26} duration={10} />
       </div>
-      <div className="absolute top-16 left-10 pointer-events-auto hidden sm:block">
-        <CuteBird bodyColor="#08BFC1" wingColor="#FFBA08" size={34} duration={13} />
+      <div className="absolute top-28 left-8 sm:left-14 pointer-events-auto hidden sm:block">
+        <CuteBird type="bird" bodyColor="#08BFC1" wingColor="#FFBA08" size={34} duration={13} />
       </div>
 
-      <FloatingShape shape="circle" color="#FFBA08" size={70} delay={0} className="absolute top-6 sm:top-8 right-4 sm:right-8 pointer-events-none" opacity={0.18} />
+      <FloatingShape shape="circle" color="#FFBA08" size={70} delay={0} className="absolute top-24 sm:top-28 right-4 sm:right-8 pointer-events-none" opacity={0.18} />
       <FloatingShape shape="star" color="#FF3F68" size={45} delay={1} className="absolute bottom-12 sm:bottom-16 left-4 sm:left-8 pointer-events-none" opacity={0.18} />
-      <FloatingShape shape="circle" color="#A75CE2" size={50} delay={0.5} className="absolute top-16 sm:top-20 left-6 sm:left-16 pointer-events-none" opacity={0.15} />
+      <FloatingShape shape="circle" color="#A75CE2" size={50} delay={0.5} className="absolute top-32 sm:top-36 left-6 sm:left-16 pointer-events-none" opacity={0.15} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         {/* Floating Alphabet Blocks & Mascot Accent */}

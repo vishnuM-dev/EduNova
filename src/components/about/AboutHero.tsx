@@ -19,7 +19,7 @@ import {
 export default function AboutHero() {
   return (
     <section
-      className="relative overflow-hidden pt-6 pb-16 sm:pt-8 sm:pb-20 lg:pt-10 lg:pb-24 select-none"
+      className="relative overflow-hidden pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24 select-none"
       style={{
         background: 'linear-gradient(180deg, #EBF8F7 0%, #E0F4F2 55%, #F4FAF9 85%, #FFFFFF 100%)',
       }}
@@ -28,22 +28,22 @@ export default function AboutHero() {
       <DriftingCloudsLayer />
 
       {/* Decorative Twinkling Stars */}
-      <TwinklingStar size={24} color="#FFBA08" delay={0.2} duration={3} className="absolute top-10 left-[18%] pointer-events-none" />
-      <TwinklingStar size={20} color="#FF3F68" delay={1.4} duration={3.4} className="absolute top-28 left-[8%] pointer-events-none" />
-      <TwinklingStar size={26} color="#A75CE2" delay={0.8} duration={3.8} className="absolute top-12 right-[18%] pointer-events-none" />
-      <TwinklingStar size={18} color="#08BFC1" delay={2.1} duration={4.2} className="absolute top-32 right-[10%] pointer-events-none" />
+      <TwinklingStar size={24} color="#FFBA08" delay={0.2} duration={3} className="absolute top-24 left-[18%] pointer-events-none" />
+      <TwinklingStar size={20} color="#FF3F68" delay={1.4} duration={3.4} className="absolute top-40 left-[8%] pointer-events-none" />
+      <TwinklingStar size={26} color="#A75CE2" delay={0.8} duration={3.8} className="absolute top-28 right-[18%] pointer-events-none" />
+      <TwinklingStar size={18} color="#08BFC1" delay={2.1} duration={4.2} className="absolute top-44 right-[10%] pointer-events-none" />
 
       {/* Floating Background Shapes */}
-      <FloatingShape shape="circle" color="#FF3F68" size={60} delay={0} className="absolute top-8 left-4 pointer-events-none" opacity={0.12} />
-      <FloatingShape shape="star" color="#FFBA08" size={42} delay={1} className="absolute top-20 right-8 pointer-events-none" opacity={0.18} />
+      <FloatingShape shape="circle" color="#FF3F68" size={60} delay={0} className="absolute top-24 left-4 pointer-events-none" opacity={0.12} />
+      <FloatingShape shape="star" color="#FFBA08" size={42} delay={1} className="absolute top-36 right-8 pointer-events-none" opacity={0.18} />
 
       {/* Top Left: Cute Bluebird with curved flight loop trail */}
-      <div className="absolute top-8 sm:top-12 left-4 sm:left-12 lg:left-24 z-20 pointer-events-auto">
+      <div className="absolute top-24 sm:top-28 left-4 sm:left-12 lg:left-24 z-20 pointer-events-auto">
         <AboutBluebird size={46} />
       </div>
 
       {/* Top Right: Smiling Sunshine and Fluttering Butterfly */}
-      <div className="absolute top-6 sm:top-8 right-6 sm:right-16 lg:right-28 z-20 pointer-events-auto flex items-center gap-2 sm:gap-4">
+      <div className="absolute top-24 sm:top-28 right-6 sm:right-16 lg:right-28 z-20 pointer-events-auto flex items-center gap-2 sm:gap-4">
         <AboutButterfly size={38} />
         <SmilingSunshine size={64} />
       </div>
